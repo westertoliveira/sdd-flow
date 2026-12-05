@@ -36,7 +36,7 @@ try {
   const ver = runCli(tmpProject, ['--version']).trim();
   check(/^\d+\.\d+\.\d+$/.test(ver), `--version retornou versão válida (${ver})`);
   const help = runCli(tmpProject, ['--help']);
-  check(help.includes('npx sdd-flow <comando>') && help.includes('gate [modo]'), '--help exibiu comandos esperados');
+  check(help.includes('npx sdd-dev-flow <comando>') && help.includes('gate [modo]'), '--help exibiu comandos esperados');
 
   // 2. install --yes com múltiplos harnesses
   runCli(tmpProject, ['install', '--yes', '--engines=claude-code,antigravity,codex,opencode,gemini-cli']);

@@ -26,9 +26,9 @@ if (!command || command === '--help' || command === '-h') {
   clearTerminalForLogo();
   console.log(renderLogo(chalk) + `
 
-  sdd-flow v${pkg.version}
+  sdd-dev-flow v${pkg.version}
 
-  Uso: npx sdd-flow <comando>
+  Uso: npx sdd-dev-flow <comando>
 
   Comandos:
     install             Instala o sdd-flow e todos os agentes no projeto atual

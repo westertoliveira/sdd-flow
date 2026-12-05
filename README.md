@@ -15,13 +15,13 @@ Na raiz de qualquer projeto (existente ou novo):
 npx github:westertoliveira/sdd-flow install
 
 # Ou via npm (quando publicado)
-npx sdd-flow install
+npx sdd-dev-flow install
 ```
 
 Para instalação rápida com padrões detectados automaticamente:
 
 ```bash
-npx sdd-flow install --yes
+npx sdd-dev-flow install --yes
 ```
 
 ### Harnesses Suportados
@@ -68,20 +68,20 @@ Os gates de **Spec**, **Planner** e **Merge/PR** são sempre obrigatórios. O ri
 
 | Modo | Ritmo | Comando no chat | Comando no terminal |
 | :--- | :--- | :--- | :--- |
-| **`task`** | Mais lento / controle máximo (pausa a cada tarefa ≤30 min) | `/sdd-flow gate task` | `npx sdd-flow gate task` |
-| **`history`** *(padrão)* | Equilibrado (pausa ao final de cada História/PR) | `/sdd-flow gate history` | `npx sdd-flow gate history` |
-| **`epic`** | Mais rápido / contínuo (pausa ao final de cada Épico) | `/sdd-flow gate epic` | `npx sdd-flow gate epic` |
+| **`task`** | Mais lento / controle máximo (pausa a cada tarefa ≤30 min) | `/sdd-flow gate task` | `npx sdd-dev-flow gate task` |
+| **`history`** *(padrão)* | Equilibrado (pausa ao final de cada História/PR) | `/sdd-flow gate history` | `npx sdd-dev-flow gate history` |
+| **`epic`** | Mais rápido / contínuo (pausa ao final de cada Épico) | `/sdd-flow gate epic` | `npx sdd-dev-flow gate epic` |
 
 ---
 
-## Facilitador de MCPs (`npx sdd-flow mcp`)
+## Facilitador de MCPs (`npx sdd-dev-flow mcp`)
 
 Conecte rapidamente MCPs úteis para o seu time (com merge seguro na configuração dos seus harnesses e variáveis de ambiente sem expor tokens no Git):
 
 ```bash
-npx sdd-flow mcp list
-npx sdd-flow mcp                          # menu interativo
-npx sdd-flow mcp add jira,figma,intellij  # seleção direta
+npx sdd-dev-flow mcp list
+npx sdd-dev-flow mcp                          # menu interativo
+npx sdd-dev-flow mcp add jira,figma,intellij  # seleção direta
 ```
 
 Catálogo incluído: **Jira/Atlassian, Trello, GitHub, Linear, Figma, Pencil.dev (`pendev`), IntelliJ/JetBrains, Context7, Playwright e Chrome DevTools**.
@@ -91,14 +91,14 @@ Catálogo incluído: **Jira/Atlassian, Trello, GitHub, Linear, Figma, Pencil.dev
 ## Comandos do CLI
 
 ```bash
-npx sdd-flow install              # Instala no projeto atual
-npx sdd-flow status               # Progresso da demanda ativa, gate e timeline
-npx sdd-flow gate [modo]          # Consulta ou muda gate: task | history | epic
-npx sdd-flow mcp [list|add]       # Conecta MCPs de desenvolvimento
-npx sdd-flow doctor               # Diagnostica instalação, harnesses, Git e conectores
-npx sdd-flow add-engine           # Adiciona novos harnesses depois da instalação
-npx sdd-flow update               # Atualiza arquivos intactos (preserva suas edições)
-npx sdd-flow uninstall            # Remove o sdd-flow preservando customizações
+npx sdd-dev-flow install              # Instala no projeto atual
+npx sdd-dev-flow status               # Progresso da demanda ativa, gate e timeline
+npx sdd-dev-flow gate [modo]          # Consulta ou muda gate: task | history | epic
+npx sdd-dev-flow mcp [list|add]       # Conecta MCPs de desenvolvimento
+npx sdd-dev-flow doctor               # Diagnostica instalação, harnesses, Git e conectores
+npx sdd-dev-flow add-engine           # Adiciona novos harnesses depois da instalação
+npx sdd-dev-flow update               # Atualiza arquivos intactos (preserva suas edições)
+npx sdd-dev-flow uninstall            # Remove o sdd-flow preservando customizações
 ```
 
 ---
