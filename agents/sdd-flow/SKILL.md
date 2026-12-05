@@ -42,9 +42,18 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
 2. Se não houver `active_demand` (ou o usuário trouxe uma nova demanda): leia e siga `references/step-01-onboarding.md`.
 3. Se houver `active_demand`: leia e siga `references/step-02-resume.md` para detectar o **estágio físico no disco** e retomar sem repetir trabalho concluído.
 
-## Pipeline Oficial dos 11 Agentes
+## Pipeline Oficial dos 11 Agentes (Delegação Obrigatória por Subagente)
 
-Execute cada especialista lendo `<pasta-do-skill>/SKILL.md` (pasta irmã no mesmo diretório de skills) na íntegra e seguindo suas instruções:
+**REGRA INVIOLÁVEL DE DELEGAÇÃO:**
+Você é o **Orquestrador** — você coordena, atualiza `.sdd-flow/state.json`, `handoff.md`, `timeline.jsonl` e conduz os gates humanos. **Você NUNCA deve executar o papel de Escavador, Arquiteto, Planner, Scribber, UX, UI, Dev Senior, QA, CI ou Reviewer diretamente na conversa principal se o harness atual possuir ferramenta de subagente** (`invoke_subagent`, `Agent`, `Task`, `spawn_agent`, etc.).
+
+Antes de acionar o primeiro especialista, leia `references/subagent-delegation.md` e siga rigorosamente o protocolo:
+- Informe em 1 linha ao usuário: *"Delegando subagente **[Nome do Papel]** para [escopo curto]..."*
+- Dispare um **subagente isolado** com `Role` correspondente, passando o caminho do `<pasta-do-skill>/SKILL.md`, o `handoff.md` e apenas os caminhos mínimos necessários para aquela etapa.
+- Aguarde o retorno do subagente, valide se os artefatos obrigatórios foram gravados no disco, atualize `handoff.md` + `timeline.jsonl` e só então siga para o próximo papel ou gate humano.
+- **Fallback:** somente se `delegation_mode == "inline"` em `.sdd-flow/config.toml` ou se o harness não possuir ferramenta de subagente, avise o usuário e execute o `SKILL.md` no contexto atual.
+
+Sequência do pipeline (cada item = 1 subagente isolado):
 
 1. **Escavador (`sdd-escavador`)** — Executa automaticamente se `_sdd/context/project-profile.json` não existir (ou se o usuário pedir `sync`). Analisa stack, padrões, arquitetura, testes e CI.
 2. **Arquiteto (`sdd-arquiteto`)** — Recebe a demanda + perfil do projeto e cria `_sdd/demands/<id>/spec.md`.
@@ -79,7 +88,7 @@ Ao final de **toda Tarefa, História ou Épico concluído**:
 1. Atualize `_sdd/demands/<id>/handoff.md` (seguindo `.sdd-flow/templates/handoff-template.md`, mantendo no máximo ~45 linhas).
 2. Registre uma linha JSON em `_sdd/demands/<id>/timeline.jsonl` (`{"timestamp":"...","agent":"...","event":"...","summary":"..."}`).
 3. Em todo gate humano, se `auto_compact_prompt` estiver ativo, informe ao usuário que o `handoff.md` foi salvo e que ele pode rodar `/compact` (ou `/clear` + `/sdd-flow`) para economizar contexto, ou responder `CONTINUAR` na mesma sessão.
-4. Em harnesses que suportam subagentes com contexto isolado, prefira delegar especialistas pesados passando apenas `handoff.md` + artefatos da tarefa atual.
+4. Como cada especialista roda em um **subagente com contexto isolado**, a janela principal do Orquestrador permanece limpa e econômica durante todo o Épico.
 
 ## Economia de Tokens (Obrigatório em Todos os Agentes)
 
