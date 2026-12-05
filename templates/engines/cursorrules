@@ -1,0 +1,6 @@
+<!-- sdd-flow -->
+# sdd-flow Rules
+
+Quando o usuário iniciar com `/sdd-flow` ou `sdd-flow`, leia `.agents/skills/sdd-flow/SKILL.md` e siga o fluxo completo de 11 agentes com gates humanos (Spec, Planner, execução `task|history|epic` e PR/Merge).
+
+{{SDD_FLOW_POLICY}}

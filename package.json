@@ -1,0 +1,52 @@
+{
+  "name": "sdd-flow",
+  "version": "1.0.0",
+  "description": "Multi-agent Specification-Driven Development (SDD) workflow for any AI coding harness and any tech stack",
+  "bin": {
+    "sdd-flow": "bin/sdd-flow.js"
+  },
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify-invocation.mjs && node scripts/test-cli-e2e.mjs",
+    "test": "npm run verify"
+  },
+  "keywords": [
+    "sdd",
+    "spec-driven-development",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "opencode",
+    "gemini-cli",
+    "antigravity",
+    "cursor",
+    "workflow",
+    "orchestrator"
+  ],
+  "files": [
+    "agents/",
+    "bin/",
+    "lib/",
+    "templates/",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/westertoliveira/sdd-flow.git"
+  },
+  "homepage": "https://github.com/westertoliveira/sdd-flow#readme",
+  "bugs": {
+    "url": "https://github.com/westertoliveira/sdd-flow/issues"
+  },
+  "engines": {
+    "node": ">=18.20.2"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "inquirer": "^9.2.0",
+    "ora": "^7.0.1",
+    "semver": "^7.6.0"
+  }
+}

@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+import { mkdtempSync, existsSync, readFileSync, writeFileSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join, resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { execFileSync } from 'child_process';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(__dirname, '..');
+const BIN = join(ROOT, 'bin', 'sdd-flow.js');
+
+let failures = 0;
+const check = (cond, msg) => {
+  if (!cond) {
+    console.error(`  ✗ ${msg}`);
+    failures++;
+  } else {
+    console.log(`  ✓ ${msg}`);
+  }
+};
+
+function runCli(cwd, args) {
+  return execFileSync(process.execPath, [BIN, ...args], {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+}
+
+console.log('\n=== Testes E2E do CLI sdd-flow ===\n');
+
+const tmpProject = mkdtempSync(join(tmpdir(), 'sdd-flow-e2e-'));
+
+try {
+  // 1. --version e --help
+  const ver = runCli(tmpProject, ['--version']).trim();
+  check(/^\d+\.\d+\.\d+$/.test(ver), `--version retornou versão válida (${ver})`);
+  const help = runCli(tmpProject, ['--help']);
+  check(help.includes('npx sdd-flow <comando>') && help.includes('gate [modo]'), '--help exibiu comandos esperados');
+
+  // 2. install --yes com múltiplos harnesses
+  runCli(tmpProject, ['install', '--yes', '--engines=claude-code,antigravity,codex,opencode,gemini-cli']);
+  check(existsSync(join(tmpProject, '.sdd-flow', 'state.json')), 'state.json criado');
+  check(existsSync(join(tmpProject, '.sdd-flow', 'config.toml')), 'config.toml criado');
+  check(existsSync(join(tmpProject, '.sdd-flow', '_config', 'files-manifest.json')), 'files-manifest.json SHA-256 criado');
+  check(existsSync(join(tmpProject, 'CLAUDE.md')), 'CLAUDE.md criado');
+  check(existsSync(join(tmpProject, 'AGENTS.md')), 'AGENTS.md criado');
+  check(existsSync(join(tmpProject, 'GEMINI.md')), 'GEMINI.md criado');
+  check(existsSync(join(tmpProject, '.claude', 'skills', 'sdd-flow', 'SKILL.md')), 'Orquestrador instalado em .claude/skills/');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md')), 'Planner instalado em .agents/skills/');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml')), 'openai.yaml transportado para .agents/skills/');
+  check(existsSync(join(tmpProject, '_sdd', 'context')), 'Estrutura _sdd/ criada');
+
+  // Verificar lockstep pós-transporte
+  const plannerSkill = readFileSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md'), 'utf8');
+  const plannerYaml = readFileSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml'), 'utf8');
+  check(/^disable-model-invocation:\s*true$/m.test(plannerSkill), 'flag disable-model-invocation preservada após instalação');
+  check(/allow_implicit_invocation:\s*false/m.test(plannerYaml), 'flag allow_implicit_invocation preservada após instalação');
+
+  // 3. gate task / story (alias) / epic
+  runCli(tmpProject, ['gate', 'task']);
+  let state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  let cfg = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
+  check(state.gate_mode === 'task' && /execution_level = "task"/.test(cfg), 'gate task atualizou state.json e config.toml');
+
+  runCli(tmpProject, ['gate', 'story']);
+  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  check(state.gate_mode === 'history', 'alias "story" normalizado para "history"');
+
+  runCli(tmpProject, ['gate', 'epic']);
+  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  check(state.gate_mode === 'epic', 'gate epic atualizado com sucesso');
+
+  // 4. status e doctor
+  const statusOut = runCli(tmpProject, ['status']);
+  check(statusOut.includes('Gate ativo:') && statusOut.includes('epic'), 'status exibiu gate ativo atualizado');
+  const doctorOut = runCli(tmpProject, ['doctor']);
+  check(doctorOut.includes('Instalação detectada') && doctorOut.includes('Arquivos íntegros'), 'doctor validou integridade do ambiente');
+
+  // 5. mcp list e mcp add
+  const mcpListOut = runCli(tmpProject, ['mcp', 'list']);
+  check(mcpListOut.includes('jira') && mcpListOut.includes('trello') && mcpListOut.includes('figma') && mcpListOut.includes('intellij') && mcpListOut.includes('pencil'), 'mcp list exibiu catálogo completo');
+
+  runCli(tmpProject, ['mcp', 'add', 'jira,trello,figma,intellij,pendev']);
+  const claudeMcp = JSON.parse(readFileSync(join(tmpProject, '.mcp.json'), 'utf8'));
+  const agyMcp = JSON.parse(readFileSync(join(tmpProject, '.agents', 'mcp_config.json'), 'utf8'));
+  const opencodeMcp = JSON.parse(readFileSync(join(tmpProject, 'opencode.json'), 'utf8'));
+  check(Boolean(claudeMcp.mcpServers?.jira && claudeMcp.mcpServers?.figma && claudeMcp.mcpServers?.pencil && claudeMcp.mcpServers?.intellij), 'mcp add gravou .mcp.json (Claude Code) com alias pendev→pencil');
+  check(Boolean(agyMcp.mcpServers?.trello), 'mcp add gravou .agents/mcp_config.json (Antigravity)');
+  check(Boolean(opencodeMcp.mcp?.jira), 'mcp add gravou opencode.json (OpenCode)');
+  check(existsSync(join(tmpProject, '.sdd-flow', 'mcp.env.example')), 'mcp.env.example gerado sem tokens hardcoded');
+
+  // 6. add-engine
+  runCli(tmpProject, ['add-engine', 'cursor']);
+  check(existsSync(join(tmpProject, '.cursorrules')), 'add-engine cursor criou .cursorrules');
+
+  // 7. update preservando arquivo modificado pelo usuário
+  const customSkillPath = join(tmpProject, '.agents', 'skills', 'sdd-qa', 'SKILL.md');
+  writeFileSync(customSkillPath, readFileSync(customSkillPath, 'utf8') + '\n<!-- custom-user-note -->\n', 'utf8');
+  runCli(tmpProject, ['update', '--yes']);
+  const afterUpdate = readFileSync(customSkillPath, 'utf8');
+  check(afterUpdate.includes('<!-- custom-user-note -->'), 'update preservou skill customizado pelo usuário via manifest SHA-256');
+
+  // 8. uninstall preservando modificado e limpando .sdd-flow/
+  runCli(tmpProject, ['uninstall', '--yes']);
+  check(!existsSync(join(tmpProject, '.sdd-flow')), 'uninstall removeu .sdd-flow/');
+  check(existsSync(customSkillPath), 'uninstall preservou arquivo customizado pelo usuário');
+  check(!existsSync(join(tmpProject, 'GEMINI.md')), 'uninstall removeu entry file intacto (GEMINI.md)');
+} finally {
+  rmSync(tmpProject, { recursive: true, force: true });
+}
+
+console.log('\n' + '='.repeat(60));
+console.log(failures === 0 ? 'RESULTADO: ✓ TODOS OS TESTES E2E PASSARAM\n' : `RESULTADO: ✗ ${failures} falha(s)\n`);
+process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Scribber"
+  short_description: "Cadastra e atualiza Épicos, Histórias, Tarefas e Subtarefas no Jira, Trello, GitHub, Linear e Board local."
+policy:
+  allow_implicit_invocation: false

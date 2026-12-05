@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Arquiteto"
+  short_description: "Analisa a demanda e o contexto do projeto para produzir Specs claras, testáveis e alinhadas aos padrões."
+policy:
+  allow_implicit_invocation: false

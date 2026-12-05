@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Flow Help"
+  short_description: "Explica em linguagem simples os 11 agentes, gates dinâmicos e comandos do sdd-flow."
+policy:
+  allow_implicit_invocation: false

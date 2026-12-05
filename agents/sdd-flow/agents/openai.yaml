@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Flow (Orquestrador)"
+  short_description: "Orquestra o fluxo completo de 11 agentes com gates humanos (Spec, Planner, task/history/epic e PR/Merge)."
+policy:
+  allow_implicit_invocation: true

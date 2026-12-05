@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD QA Independente"
+  short_description: "Testa entregas de forma independente, valida critérios de aceite, casos de borda e segurança, e emite parecer."
+policy:
+  allow_implicit_invocation: false

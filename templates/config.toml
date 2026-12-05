@@ -1,0 +1,39 @@
+# sdd-flow — Configuração do Projeto
+# Gerenciado pelo instalador. Para overrides pessoais, edite .sdd-flow/config.user.toml
+
+[project]
+name = "{{PROJECT_NAME}}"
+output_folder = "{{OUTPUT_FOLDER}}"
+
+[user]
+name = "{{USER_NAME}}"
+chat_language = "{{CHAT_LANGUAGE}}"
+doc_language = "{{DOC_LANGUAGE}}"
+
+[gates]
+spec = true                   # Gate humano obrigatório após o Arquiteto
+planner = true                # Gate humano obrigatório após o Planner
+execution_level = "{{GATE_MODE}}"   # task | history | epic (alterável a qualquer momento)
+pr_merge = true               # Gate humano obrigatório antes de merge/PR final
+max_auto_fix_retries = 2      # Tentativas automáticas de correção quando QA/CI/Reviewer reprovam
+auto_compact_prompt = true    # Gera handoff.md compacto e oferece /compact ou /clear nos gates
+
+[git]
+branch_strategy = "{{GIT_STRATEGY}}"   # story | epic | current
+branch_prefix = "feat/"
+atomic_commits = true         # 1 commit limpo (Conventional Commits) por tarefa concluída
+require_clean_tree = true
+
+[scribber]
+provider = "{{TRACKER_PROVIDER}}"      # auto | jira | trello | github | linear | local
+sync_local_board = true
+
+[engines]
+installed = [
+{{ENGINES_LIST}}
+]
+
+[agents]
+installed = [
+{{AGENTS_LIST}}
+]

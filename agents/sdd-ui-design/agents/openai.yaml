@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD UI Designer"
+  short_description: "Cria ou estende o Design System (tokens, componentes, responsividade) e especifica a UI para o Dev Senior."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+<!-- sdd-flow -->
+# sdd-flow Instructions (GitHub Copilot)
+
+Quando o usuário pedir `/sdd-flow` ou `sdd-flow`, siga `.agents/skills/sdd-flow/SKILL.md` e respeite todos os gates humanos configurados.
+
+{{SDD_FLOW_POLICY}}

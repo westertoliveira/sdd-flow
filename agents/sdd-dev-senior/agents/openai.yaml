@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Dev Senior"
+  short_description: "Implementa tarefas com Clean Code, padrões do projeto, testes unitários/integração, commit atômico e resumo."
+policy:
+  allow_implicit_invocation: false
