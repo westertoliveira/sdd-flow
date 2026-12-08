@@ -71,7 +71,7 @@ for (const name of skillDirs) {
 }
 
 if (modelInvokedCount === 1) {
-  pass('Lockstep de invocação íntegro (apenas sdd-flow é model-invoked; 11 skills são user/orchestrator-invoked)');
+  pass(`Lockstep de invocação íntegro (apenas sdd-flow é model-invoked; ${skillDirs.length - 1} skills são user/orchestrator-invoked)`);
 }
 
 // Verificar templates de engines

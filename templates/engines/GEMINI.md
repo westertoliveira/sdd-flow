@@ -6,9 +6,9 @@
 ## Como usar
 
 - `/sdd-flow` — iniciar ou retomar o fluxo de desenvolvimento guiado por specs
-- `/sdd-flow gate task | history | epic` — ajustar o ritmo dos gates humanos a qualquer momento
+- `/sdd-flow gate task | wave | history | epic` — ajustar o ritmo dos gates humanos a qualquer momento
 - `/sdd-flow sync` — sincronizar mapa do projeto após entregas
-- `/sdd-flow-help` — listar e explicar os 11 agentes
+- `/sdd-flow-help` — listar e explicar os 14 agentes e personas
 
 ## Comportamento ao ativar
 

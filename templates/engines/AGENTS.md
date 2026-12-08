@@ -7,11 +7,12 @@
 
 - `/sdd-flow` ou `sdd-flow` — iniciar nova demanda ou retomar o fluxo exatamente de onde parou
 - `sdd-flow gate task` — mais controle (pausa a cada tarefa de até 30 min)
+- `sdd-flow gate wave` — paralelo controlado (pausa ao fim de cada onda paralela)
 - `sdd-flow gate history` — equilibrado (pausa ao fim de cada história)
 - `sdd-flow gate epic` — mais rápido (pausa ao fim de cada épico)
 - `sdd-flow pause` / `sdd-flow resume` — pausar ou retomar demandas
 - `sdd-flow sync` — atualizar o mapa do projeto após entregas
-- `sdd-flow-help` — explicação simples dos 11 agentes
+- `sdd-flow-help` — explicação simples dos 14 agentes e personas
 
 ## Comportamento ao ativar
 

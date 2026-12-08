@@ -11,13 +11,21 @@ chat_language = "{{CHAT_LANGUAGE}}"
 doc_language = "{{DOC_LANGUAGE}}"
 
 [gates]
-spec = true                   # Gate humano obrigatório após o Arquiteto
-planner = true                # Gate humano obrigatório após o Planner
-execution_level = "{{GATE_MODE}}"   # task | history | epic (alterável a qualquer momento)
+spec = true                   # Gate humano obrigatório após Martin (Arquiteto)
+planner = true                # Gate humano obrigatório após Kent (Planner)
+parallel_dispatch = true      # Gate humano antes de Linus disparar 2+ agentes em paralelo
+design = true                 # Gate humano após Don (UX) + Dieter (UI), antes do Frontend
+db_migration = true           # Gate humano após Edgar (DB) quando houver mudança crítica de schema
+execution_level = "{{GATE_MODE}}"   # task | wave | history | epic (alterável a qualquer momento)
 pr_merge = true               # Gate humano obrigatório antes de merge/PR final
 max_auto_fix_retries = 2      # Tentativas automáticas de correção quando QA/CI/Reviewer reprovam
 auto_compact_prompt = true    # Gera handoff.md compacto e oferece /compact ou /clear nos gates
 delegation_mode = "subagents" # subagents (padrão: 1 subagente isolado por papel) | inline
+
+[execution]
+max_parallel_devs = 3         # Máximo de agentes implementadores simultâneos por onda
+parallel_strategy = "auto"    # auto | worktree | disjoint_files
+qa_ci_scope = "wave"          # task | wave | history (wave economiza tokens mantendo cobertura integrada)
 
 [git]
 branch_strategy = "{{GIT_STRATEGY}}"   # story | epic | current

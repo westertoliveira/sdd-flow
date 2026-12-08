@@ -20,6 +20,15 @@
 | `blocked` | Bloqueado / Reprovado |
 | `done` | Concluído / Done |
 
+## Atribuição de Dono e Agentes por Plataforma
+
+| Plataforma | Dono (Assignee) | Agentes que trabalham na Task |
+| :--- | :--- | :--- |
+| **Jira** | `assignee` = usuário autenticado do projeto (`user_name`) | Labels `agent:<persona>` + `specialty:<tipo>` + bloco *"Time de Agentes na Task"* na descrição/comentário |
+| **Trello** | `idMembers` = usuário dono do board (`user_name`) | Labels por especialidade/agente + comentário de andamento |
+| **GitHub Issues** | `assignees` = usuário dono autenticado | Labels `agent:<persona>`, `specialty:<tipo>` + checklist/comentário |
+| **Linear** | `assigneeId` = usuário dono autenticado | Labels `agent:<persona>`, `specialty:<tipo>` + comentário |
+
 ## Regras de Segurança e Idempotência
 
 - Antes de criar qualquer item externo, verifique se `external_id` já existe em `backlog.json`. Se existir, **atualize** em vez de duplicar.

@@ -1,56 +1,57 @@
 # Protocolo de Delegação para Subagentes (`sdd-flow`)
 
-O Orquestrador (`sdd-flow`) é um **coordenador leve**. Ele **não** deve executar diretamente o trabalho técnico de nenhum dos 10 especialistas quando o harness atual oferecer ferramenta de subagente.
+**Ada (`sdd-flow`)** é a **Orquestradora leve**. Ela **não** executa diretamente o trabalho técnico dos 13 especialistas quando o harness atual oferecer ferramenta de subagente.
 
 ## 1. Mapa de Ferramenta por Harness
 
-Detecte qual ferramenta de subagente está disponível no seu ambiente e use-a obrigatoriamente:
-
 | Harness | Ferramenta nativa de subagente | Como invocar |
 | :--- | :--- | :--- |
-| **Antigravity** | `invoke_subagent` | `TypeName: "self"`, `Role: "SDD <Papel>"` (ex: `"SDD Dev Senior"`). Use `self` porque os agentes precisam escrever artefatos em `_sdd/` e/ou código/testes. |
-| **Claude Code** | `Agent` ou `Task` | Invoque um subagente geral/especializado com descrição curta do papel (ex: `"SDD QA Independente"`). |
-| **OpenCode** | `task` / subagente nativo | Delegue via ferramenta `task` informando o papel e o `SKILL.md`. |
-| **Codex** | `spawn_agent` / subagente | Crie um subagente isolado com o papel e o `SKILL.md`. |
+| **Antigravity** | `invoke_subagent` | `TypeName: "self"`, `Role: "SDD <Persona> (<Papel>)"`. Para escrita paralela na mesma Onda, use `Workspace: "branch"` ou `"share"` quando disponível. |
+| **Claude Code** | `Agent` ou `Task` | Invoque um subagente isolado com o `Role` correspondente (pode disparar múltiplos na mesma turn para Ondas paralelas). |
+| **OpenCode** | `task` / subagente nativo | Delegue via `task` informando o papel e o `SKILL.md`. |
+| **Codex** | `spawn_agent` / subagente | Crie um subagente isolado por tarefa da Onda. |
 | **Cursor / Gemini CLI / Outros** | Ferramenta nativa de subagente (se disponível) | Delegue com contexto isolado. |
-| **Sem suporte a subagentes** | Fallback explícito | Avise ao usuário: *"Este harness não expõe ferramenta de subagente — executando **[Papel]** nesta sessão"* e siga o `SKILL.md` localmente. |
+| **Sem suporte a subagentes** | Fallback explícito | Avise ao usuário e execute o `SKILL.md` sequencialmente nesta sessão. |
 
-## 2. Regra de Ouro de Isolamento
+## 2. Regras de Ouro de Isolamento e Paralelismo
 
-1. **Um subagente por etapa/papel:** nunca misture Dev Senior + QA + Reviewer no mesmo subagente. O **QA Independente** e o **Reviewer Senior** DEVEM rodar em subagentes novos e limpos para garantir independência real.
-2. **Aguarde o retorno antes de avançar:** cada etapa do pipeline depende dos artefatos da anterior. Não dispare etapas dependentes em paralelo.
-3. **Economia de tokens no prompt do subagente:** nunca copie o conteúdo inteiro de arquivos grandes no prompt do subagente — passe apenas os **caminhos exatos** que ele deve ler.
+1. **Um subagente por papel/tarefa:** Nunca misture Dev + QA + Reviewer no mesmo subagente. **Margaret (QA)** e **Guido (Reviewer)** DEVEM rodar em subagentes novos e limpos.
+2. **Paralelismo Seguro em Ondas (`Linus`):** Tarefas *dependentes* são sempre sequenciais; tarefas *independentes* da mesma Onda (sem interseção de `files_scope` ou com worktree/branch isolada) são disparadas em paralelo pelo **Linus (`sdd-coordinator`)** após o Gate de Despacho Paralelo.
+3. **Context Slice (Economia de Tokens):** Nunca copie arquivos inteiros no prompt — passe sempre `_sdd/context/project-soul.md` (≤ 60 linhas), `handoff.md` (≤ 45 linhas), e apenas os caminhos/trechos exatos da tarefa `Txx`.
 
 ## 3. Template Obrigatório de Prompt para Delegação
 
-Ao chamar o subagente de qualquer papel, envie sempre um prompt estruturado assim:
-
 ```text
-Você está atuando como **[Nome do Papel]** no fluxo sdd-flow.
+Você está atuando como **[Persona] ([Papel])** no fluxo sdd-flow.
 
 1. Leia integralmente suas instruções em: `<caminho-skills>/<id-do-skill>/SKILL.md`
 2. Leia o guia de comunicação clara em: `.sdd-flow/templates/communication-guide.md`
-3. Contexto mínimo para esta execução (leia apenas estes arquivos):
+3. Context Slice mínimo para esta execução (leia apenas estes arquivos/trechos):
+   - Alma do projeto: `_sdd/context/project-soul.md`
    - Handoff atual: `_sdd/demands/<id>/handoff.md` (se existir)
-   - Artefatos específicos desta etapa: [listar apenas os caminhos necessários]
+   - Tarefa / artefatos específicos desta etapa: [listar apenas os caminhos/trechos necessários]
 4. Escopo exato desta chamada:
-   - [Ex: Escavar projeto | Gerar Spec da demanda X | Implementar Tarefa T01 | Auditar História H01]
+   - [Ex: Escavar projeto | Gerar Spec | Implementar T01 dentro de files_scope]
 5. Ao concluir:
-   - Salve os artefatos obrigatórios definidos no seu SKILL.md.
+   - Salve os artefatos obrigatórios definidos no seu SKILL.md respeitando o teto de linhas.
    - Retorne um resumo objetivo (máx. 10 linhas) com: status/veredito, arquivos criados/alterados e próximos passos ou bloqueios.
 ```
 
-## 4. Tabela Rápida de `Role` e `SKILL.md` por Papel
+## 4. Tabela Oficial dos 14 Agentes (Personas + `Role` + `SKILL.md`)
 
-| Papel | `Role` sugerido | Caminho do Skill (`.agents/skills/` ou `.claude/skills/`) |
-| :--- | :--- | :--- |
-| Escavador | `SDD Escavador` | `sdd-escavador/SKILL.md` |
-| Arquiteto | `SDD Arquiteto` | `sdd-arquiteto/SKILL.md` |
-| Planner | `SDD Planner` | `sdd-planner/SKILL.md` |
-| Scribber | `SDD Scribber` | `sdd-scribber/SKILL.md` |
-| UX Designer | `SDD UX Designer` | `sdd-ux-design/SKILL.md` |
-| UI Designer | `SDD UI Designer` | `sdd-ui-design/SKILL.md` |
-| Dev Senior | `SDD Dev Senior` | `sdd-dev-senior/SKILL.md` |
-| QA Independente | `SDD QA Independente` | `sdd-qa/SKILL.md` |
-| Continuous Integration | `SDD CI Engineer` | `sdd-ci/SKILL.md` |
-| Reviewer Senior | `SDD Reviewer Senior` | `sdd-reviewer/SKILL.md` |
+| Persona | Papel | `Role` sugerido | Caminho do Skill |
+| :--- | :--- | :--- | :--- |
+| **Ada** | Orquestradora Central | *(sessão principal)* | `sdd-flow/SKILL.md` |
+| **Alan** | Escavador de Contexto & Alma | `SDD Alan (Escavador)` | `sdd-escavador/SKILL.md` |
+| **Martin** | Arquiteto de Spec (`grill-me`) | `SDD Martin (Arquiteto)` | `sdd-arquiteto/SKILL.md` |
+| **Kent** | Planner Incremental | `SDD Kent (Planner)` | `sdd-planner/SKILL.md` |
+| **Grace** | Scribber (Jira/Trello/Board) | `SDD Grace (Scribber)` | `sdd-scribber/SKILL.md` |
+| **Linus** | Coordenador de Execução Paralela | `SDD Linus (Coordenador)` | `sdd-coordinator/SKILL.md` |
+| **Don** | UX Designer | `SDD Don (UX Designer)` | `sdd-ux-design/SKILL.md` |
+| **Dieter** | UI Designer | `SDD Dieter (UI Designer)` | `sdd-ui-design/SKILL.md` |
+| **Edgar** | Especialista em Banco de Dados | `SDD Edgar (DB Specialist)` | `sdd-db-specialist/SKILL.md` |
+| **Bob** | Dev Senior Backend (`#1`, `#2`, `#3`...) | `SDD Bob #N (Dev Backend)` | `sdd-dev-senior-backend/SKILL.md` |
+| **Dan** | Dev Senior Frontend (`#1`, `#2`...) | `SDD Dan #N (Dev Frontend)` | `sdd-dev-senior-frontend/SKILL.md` |
+| **Margaret** | QA Independente | `SDD Margaret (QA)` | `sdd-qa/SKILL.md` |
+| **Kelsey** | Continuous Integration | `SDD Kelsey (CI)` | `sdd-ci/SKILL.md` |
+| **Guido** | Reviewer Senior | `SDD Guido (Reviewer)` | `sdd-reviewer/SKILL.md` |

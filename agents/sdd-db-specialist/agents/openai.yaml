@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Edgar (DB Specialist)"
+  short_description: "Modela schemas, migrations reversíveis, índices, constraints e queries seguras com plano de impacto."
+policy:
+  allow_implicit_invocation: false

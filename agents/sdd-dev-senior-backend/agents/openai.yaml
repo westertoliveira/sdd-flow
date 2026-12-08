@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDD Bob (Dev Senior Backend)"
+  short_description: "Implementa APIs, regras de negócio e integrações com Clean Code, SOLID, testes e execução paralela segura."
+policy:
+  allow_implicit_invocation: false

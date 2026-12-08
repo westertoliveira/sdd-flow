@@ -1,5 +1,5 @@
 interface:
   display_name: "SDD Flow Help"
-  short_description: "Explica em linguagem simples os 11 agentes, gates dinâmicos e comandos do sdd-flow."
+  short_description: "Explica em linguagem simples os 14 agentes, personas, execução paralela, gates e comandos do sdd-flow."
 policy:
   allow_implicit_invocation: false

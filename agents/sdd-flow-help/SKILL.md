@@ -1,6 +1,6 @@
 ---
 name: sdd-flow-help
-description: Explica em linguagem simples e acessível os 11 agentes do sdd-flow, o fluxo de desenvolvimento, os gates humanos (task, history, epic) e os comandos úteis do CLI e do chat.
+description: Explica em linguagem simples e acessível os 14 agentes do sdd-flow (com suas personas), o fluxo paralelo em ondas, os gates humanos (task, wave, history, epic) e os comandos úteis.
 disable-model-invocation: true
 license: MIT
 compatibility: Claude Code, Antigravity, Codex, OpenCode, Gemini CLI, Cursor e demais harnesses compatíveis com Agent Skills.
@@ -11,32 +11,36 @@ metadata:
   role: help
 ---
 
-Apresente ao usuário, em **linguagem simples e direta**, o mapa do time de 11 agentes do `sdd-flow` e os principais comandos disponíveis:
+Apresente ao usuário, em **linguagem simples e direta**, o mapa do time de **14 agentes** do `sdd-flow` e os principais comandos disponíveis:
 
-### O Time do `sdd-flow` (11 Agentes)
+### O Time do `sdd-flow` (14 Agentes)
 
-1. **Orquestrador (`/sdd-flow`)** — Maestro do fluxo: aciona cada especialista na ordem certa, guarda o progresso e respeita seus gates.
-2. **Escavador** — Lê o projeto e descobre stack, arquitetura, padrões, testes e CI (funciona em projeto existente ou novo).
-3. **Arquiteto** — Transforma sua ideia em uma Spec clara, com regras de negócio e critérios de aceite testáveis. *(Gate humano obrigatório)*
-4. **Planner** — Fatia a Spec em **Épicos → Histórias → Tarefas (máx. 30 min, verticais e incrementais) → Subtarefas** por dependência. *(Gate humano obrigatório)*
-5. **Scribber** — Cadastra e atualiza tudo no Jira, Trello, GitHub, Linear e no Board local (`board.md`).
-6. **UX Designer** *(só Frontend)* — Desenha fluxos de uso, telas vazias/carregando/erro e micro-interações.
-7. **UI Designer** *(só Frontend)* — Cria ou estende o Design System (cores, tipografia, componentes) adaptado à stack visual.
-8. **Dev Senior** — Implementa com Clean Code, padrões do projeto, testes unitários + integração, commit atômico e resumo ao fim de cada tarefa.
-9. **QA Independente** — Testa a entrega de forma crítica, caça casos de borda e emite parecer formal.
-10. **Continuous Integration (CI)** — Escreve/atualiza e executa a esteira automática de lint, build e testes.
-11. **Reviewer Senior** — Cruza Spec + Código + QA + CI e aprova ou reprova a branch/PR para merge. *(Gate humano obrigatório)*
+1. **Ada — Orquestradora (`/sdd-flow`)** — Maestrina do fluxo: aciona cada especialista na ordem certa, guarda o progresso e conduz os gates humanos.
+2. **Alan — Escavador** — Lê o projeto e gera a **Alma do Projeto** (`project-soul.md`), além da stack, padrões, testes e CI.
+3. **Martin — Arquiteto** — Transforma sua ideia em uma Spec clara (usando entrevista `grill-me` quando necessário). *(Gate humano obrigatório)*
+4. **Kent — Planner** — Fatia a Spec em **Épicos → Histórias → Tarefas (≤ 30 min)** já incluindo **UX e UI no plano**, com dependências e escopo de arquivos. *(Gate humano obrigatório)*
+5. **Grace — Scribber** — Cadastra e atualiza tudo no Jira, Trello, GitHub, Linear e `board.md` após **cada tarefa**, atribuindo ao **dono** + **agentes atuantes**.
+6. **Linus — Coordenador de Execução** — Avalia o plano do Kent, agrupa tarefas sem conflito em **Ondas Paralelas**, pede sua aprovação no **Gate de Despacho Paralelo** e dispara múltiplos devs/especialistas juntos.
+7. **Don — UX Designer** — Desenha fluxos de uso, estados (vazio/carregando/erro/sucesso) e interações, analisando componentes reais do projeto.
+8. **Dieter — UI Designer** — Cria ou estende o Design System usando libs do projeto e skills como `impeccable` / `frontend-design`. *(Gate de Design UX/UI)*
+9. **Edgar — Especialista em Banco de Dados** — Modela schemas, migrations reversíveis, índices e queries seguras. *(Gate de DB quando crítico)*
+10. **Bob — Dev Senior Backend (`Bob #1`, `#2`, `#3`...)** — Implementa APIs, regras de negócio e testes backend com Clean Code (pode rodar em paralelo).
+11. **Dan — Dev Senior Frontend (`Dan #1`, `#2`...)** — Implementa telas reutilizando componentes reais, comunicando-se diretamente com **Don (UX)** e **Dieter (UI)** se encontrar qualquer lacuna.
+12. **Margaret — QA Independente** — Testa a entrega integrada da Onda/História de forma crítica, caça casos de borda e segurança.
+13. **Kelsey — Continuous Integration (CI)** — Escreve/atualiza e executa a esteira automática de lint, typecheck, build e testes.
+14. **Guido — Reviewer Senior** — Cruza Spec + Alma + Código + QA + CI + Rastreabilidade e aprova ou reprova a branch/PR. *(Gate humano obrigatório)*
 
 ### Controle de Ritmo (Gates) a qualquer momento
 
-- `/sdd-flow gate task` (ou `npx sdd-flow gate task`) → **Mais lento / controle máximo** (pausa a cada tarefa ≤30 min)
-- `/sdd-flow gate history` (ou `story`) → **Equilibrado** (pausa ao final de cada história)
+- `/sdd-flow gate task` (ou `npx sdd-flow gate task`) → **Controle máximo** (pausa a cada tarefa ≤ 30 min)
+- `/sdd-flow gate wave` (ou `onda`) → **Paralelo controlado** (pausa ao final de cada Onda Paralela)
+- `/sdd-flow gate history` (ou `story`) → **Equilibrado** (pausa ao final de cada história — padrão)
 - `/sdd-flow gate epic` → **Mais rápido** (pausa ao final de cada épico)
 
 ### Outros comandos úteis
 
 - `/sdd-flow pause` / `/sdd-flow resume` — pausa uma demanda para atender outra e retoma depois.
 - `/sdd-flow amend <ajuste>` — registra ajuste pequeno na Spec antes de mexer no código.
-- `/sdd-flow sync` — atualiza o mapa do projeto após entregas.
+- `/sdd-flow sync` — atualiza a alma e o mapa do projeto após entregas.
 - `npx sdd-flow mcp` — conecta MCPs úteis (Jira, Trello, Figma, Pencil.dev, IntelliJ, Playwright, Context7, GitHub, Linear).
 - `npx sdd-flow status` / `npx sdd-flow doctor` — acompanha progresso e saúde do ambiente.

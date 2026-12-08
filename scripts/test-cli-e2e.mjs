@@ -49,7 +49,14 @@ try {
   check(existsSync(join(tmpProject, '.claude', 'skills', 'sdd-flow', 'SKILL.md')), 'Orquestrador instalado em .claude/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md')), 'Planner instalado em .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml')), 'openai.yaml transportado para .agents/skills/');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-coordinator', 'SKILL.md')), 'Coordenador (Linus) instalado');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-db-specialist', 'SKILL.md')), 'DB Specialist (Edgar) instalado');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-dev-senior-backend', 'SKILL.md')), 'Dev Senior Backend (Bob) instalado');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-dev-senior-frontend', 'SKILL.md')), 'Dev Senior Frontend (Dan) instalado');
   check(existsSync(join(tmpProject, '_sdd', 'context')), 'Estrutura _sdd/ criada');
+
+  const cfgInit = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
+  check(/parallel_dispatch = true/.test(cfgInit) && /max_parallel_devs = 3/.test(cfgInit), 'config.toml contém gates de paralelismo e max_parallel_devs');
 
   // Verificar lockstep pós-transporte
   const plannerSkill = readFileSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md'), 'utf8');
@@ -62,6 +69,14 @@ try {
   let state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
   let cfg = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
   check(state.gate_mode === 'task' && /execution_level = "task"/.test(cfg), 'gate task atualizou state.json e config.toml');
+
+  runCli(tmpProject, ['gate', 'wave']);
+  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  check(state.gate_mode === 'wave', 'gate wave atualizado com sucesso');
+
+  runCli(tmpProject, ['gate', 'onda']);
+  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  check(state.gate_mode === 'wave', 'alias "onda" normalizado para "wave"');
 
   runCli(tmpProject, ['gate', 'story']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));

@@ -1,9 +1,9 @@
 # Board da Demanda — {{DEMAND_ID}}: {{TITLE}}
 
-> **Sincronizado pelo Scribber** | **Ferramenta externa:** {{PROVIDER}} | **Última atualização:** {{DATE}}
+> **Sincronizado por Grace (Scribber)** | **Dono:** {{USER_NAME}} | **Ferramenta externa:** {{PROVIDER}} | **Última atualização:** {{DATE}}
 
-| ID | Tipo | Título | Frontend | Estimativa | Status | ID Externo |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| E01 | Épico | ... | - | - | Em andamento | - |
-| H01 | História | ... | Não | - | Em andamento | - |
-| T01 | Tarefa | ... | Não | 20 min | Pendente | - |
+| ID | Tipo | Título | Especialidade | Dono / Agentes | Estimativa | Status | ID Externo |
+| :--- | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
+| E01 | Épico | ... | - | {{USER_NAME}} | - | Em andamento | - |
+| H01 | História | ... | `backend` | {{USER_NAME}} | - | Em andamento | - |
+| T01 | Tarefa | ... | `ux` | {{USER_NAME}} · Don (UX) | 20 min | Pendente | - |
