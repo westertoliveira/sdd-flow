@@ -112,7 +112,8 @@ flowchart TD
 - **Painel Vivo (`live-status.md`) + Painel Individual Automático:** **Bob**, **Dan** e **Larry** imprimem automaticamente na própria saída `🟢 Concluídas | 🟡 Atual (%) | ⏳ Na fila`, e **Linus** mantém o painel da Onda atualizado em tempo real.
 - **Matriz de Rastreabilidade (`traceability.md`) + `gates-log.jsonl`:** liga cada `CA-xx` da Spec até tarefa, commit, QA, Jenkins e aprovação humana.
 
-### 4. Design System & Biblioteca de Componentes (Somente DEV)
+### 4. Prototipagem Editável, Google Stitch & Showroom Dev-Only
+- **Protótipo Visual antes do Código (`prototypes/<Hxx>-preview.html` ou Stitch):** **Steve (UX)** e **Dieter (UI)** captam fontes, estilo, paleta, biblioteca e responsividade (a partir do código, print, URL ou **Google Stitch MCP**: `npx sdd-dev-flow mcp add stitch`) e geram um **protótipo editável interativo** (com alternância de *Sucesso / Carregando / Vazio / Erro* e *Desktop / Tablet / Mobile*). Você itera no protótipo **antes** do **Dan** escrever código de produção — e qualquer melhoria sugerida respeita a identidade visual sem descaracterizar o sistema.
 - `/sdd-flow design-system` aciona **Alan** (cataloga componentes reais em `_sdd/design-system/components-catalog.md`) → **Dieter** (segue o padrão atual ou gera um Design System novo) → **Dan** (cria uma rota visual interativa demonstrando tokens, variantes e *"quando usar"*).
 - **Proteção estrita de produção:** a tela de biblioteca só funciona em desenvolvimento (`NODE_ENV === 'development'` / `import.meta.env.DEV`), ficando bloqueada em build de produção.
 

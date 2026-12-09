@@ -30,7 +30,11 @@ Antes de propor fluxos e wireframes:
 Se receber um `DESIGN_FEEDBACK_REQUEST` de **Dan (Dev Senior Frontend)**:
 - Atualize `_sdd/demands/<id>/ux/<Hxx>-flows.md` resolvendo objetivamente a lacuna de fluxo ou estado e retorne um resumo curto (≤ 10 linhas) confirmando a decisão.
 
-## Reconhecimento de Referências por Prints (estilo Visor)
+## Captar / Copiar Interface (Print, URL ou Stitch) + Identidade do Sistema
+
+Se o usuário fornecer um **print/screenshot** (`_sdd/references/`), uma **URL** (inspecionável via Playwright/Chrome DevTools) ou um projeto **Google Stitch / Figma / Pencil**:
+1. **Inspecione visualmente e capture fielmente:** hierarquia de navegação, zonas da tela, estilo de interação, **comportamento responsivo (Desktop / Tablet / Mobile)** e **biblioteca de componentes** em uso.
+2. **Proponha melhorias sem descaracterizar o sistema:** se notar oportunidades de melhorar usabilidade, acessibilidade ou fluxo, liste-as como **`💡 Sugestão opcional`** no Gate — **nunca altere a identidade ou padrões centrais do sistema à força**.
 
 Se o usuário anexar **prints/screenshots no chat** ou colocar imagens (`.png`, `.jpg`, `.webp`) em `_sdd/references/` ou `_sdd/demands/<id>/references/`:
 1. **Inspecione visualmente cada print** sem precisar do sistema rodando.

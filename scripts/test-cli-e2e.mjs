@@ -96,13 +96,13 @@ try {
 
   // 5. mcp list e mcp add
   const mcpListOut = runCli(tmpProject, ['mcp', 'list']);
-  check(mcpListOut.includes('jira') && mcpListOut.includes('trello') && mcpListOut.includes('figma') && mcpListOut.includes('intellij') && mcpListOut.includes('pencil'), 'mcp list exibiu catálogo completo');
+  check(mcpListOut.includes('jira') && mcpListOut.includes('trello') && mcpListOut.includes('figma') && mcpListOut.includes('stitch') && mcpListOut.includes('intellij') && mcpListOut.includes('pencil'), 'mcp list exibiu catálogo completo');
 
-  runCli(tmpProject, ['mcp', 'add', 'jira,trello,figma,intellij,pendev']);
+  runCli(tmpProject, ['mcp', 'add', 'jira,trello,figma,stitch,intellij,pendev']);
   const claudeMcp = JSON.parse(readFileSync(join(tmpProject, '.mcp.json'), 'utf8'));
   const agyMcp = JSON.parse(readFileSync(join(tmpProject, '.agents', 'mcp_config.json'), 'utf8'));
   const opencodeMcp = JSON.parse(readFileSync(join(tmpProject, 'opencode.json'), 'utf8'));
-  check(Boolean(claudeMcp.mcpServers?.jira && claudeMcp.mcpServers?.figma && claudeMcp.mcpServers?.pencil && claudeMcp.mcpServers?.intellij), 'mcp add gravou .mcp.json (Claude Code) com alias pendev→pencil');
+  check(Boolean(claudeMcp.mcpServers?.jira && claudeMcp.mcpServers?.figma && claudeMcp.mcpServers?.stitch && claudeMcp.mcpServers?.pencil && claudeMcp.mcpServers?.intellij), 'mcp add gravou .mcp.json (Claude Code) com stitch e alias pendev→pencil');
   check(Boolean(agyMcp.mcpServers?.trello), 'mcp add gravou .agents/mcp_config.json (Antigravity)');
   check(Boolean(opencodeMcp.mcp?.jira), 'mcp add gravou opencode.json (OpenCode)');
   check(existsSync(join(tmpProject, '.sdd-flow', 'mcp.env.example')), 'mcp.env.example gerado sem tokens hardcoded');

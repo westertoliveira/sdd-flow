@@ -19,7 +19,7 @@ E ambos podem ser alterados **a qualquer momento** depois.
 ## Gates Temáticos de Rastreabilidade
 
 - **🛑 Gate de Despacho Paralelo (`parallel_dispatch = false` por padrão):** Opcional. Se ativado (`true`), antes de **Linus** disparar 2+ agentes em paralelo, lista as tarefas sem dependência nem conflito de arquivo e pergunta se pode executar em paralelo, sequencial ou limitar.
-- **🛑 Gate de Design UX/UI (`design = true`):** Pausa após **Steve (UX)** e **Dieter (UI)** entregarem os fluxos e a UI Spec da História, **antes** de **Dan (Frontend)** escrever código.
+- **🛑 Gate de Design UX/UI (`design = true`):** Pausa após **Steve (UX)** e **Dieter (UI)** entregarem os fluxos, a UI Spec e o **protótipo editável** (`prototypes/<Hxx>-preview.html` ou link **Stitch/Pencil**) com alternância de estados e responsividade (`Desktop/Tablet/Mobile`), **antes** de **Dan (Frontend)** escrever código. Também lista eventuais `💡 Sugestões opcionais` que preservam a identidade do sistema.
 - **🛑 Gate de Banco de Dados (`db_migration = true`):** Pausa quando **Larry (DB)** sinaliza `critical_schema_change: true` (ex.: `DROP`, `ALTER` destrutivo ou impacto em dados existentes).
 
 ## Como alterar o ritmo em tempo real
