@@ -29,12 +29,12 @@ Você **só pode aprovar** após inspecionar todas as 5 fontes:
 2. **Entrega Real (`git diff`, `git log`, arquitetura e segurança):**
    - Código limpo, legível, modular e fiel aos padrões do projeto (`project-map.md`)?
    - Commits atômicos, organizados e sem arquivos temporários/sujeira?
-   - Sem segredos expostos, sem vulnerabilidades óbvias, sem código morto ou escopo vazado?
-   - Se Frontend: aderente aos fluxos de **Don (UX)** e ao Design System de **Dieter (UI)**?
+   - **Checklist de Segurança e Performance:** sem segredos expostos, autorização em todas as rotas, validação na borda, sem queries N+1, sem `console.log` com dados sensíveis, sem código morto ou escopo vazado?
+   - Se Frontend: aderente aos fluxos de **Steve (UX)** e ao Design System de **Dieter (UI)**?
 3. **Parecer do QA Independente (`qa/<scope>-qa-report.md`):**
    - **Margaret (QA)** aprovou? Se houve ressalvas, são aceitáveis ou bloqueantes?
 4. **Relatório da Esteira de CI (`ci/<scope>-ci-report.md`):**
-   - **Kelsey (CI)** reportou **`🟢 PASS`**? **Regra absoluta: nunca aprove uma branch/PR com CI falhando ou QA reprovado.**
+   - **James (CI)** reportou **`🟢 PASS`**? **Regra absoluta: nunca aprove uma branch/PR com CI falhando ou QA reprovado.**
 5. **Rastreabilidade (`traceability.md` e `gates-log.jsonl`):**
    - Todos os `CA-xx` têm tarefa, commit/entrega, QA/CI e aprovações humanas registradas?
 

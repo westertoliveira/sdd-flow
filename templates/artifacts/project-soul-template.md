@@ -15,9 +15,9 @@
 - [ex.: Nunca excluir registros financeiros fisicamente (soft delete)]
 - [ex.: Validação de schema na borda antes de persistir]
 
-## 4. Mapa Rápido de UI, Libs e Componentes Existentes
-- **Stack Visual / Libs:** [ex.: React, Tailwind, shadcn/ui, lucide-react, react-hook-form + zod]
-- **Componentes Reutilizáveis:** [caminhos principais, ex.: `src/components/ui/`, `DataTable`, `AppModal`]
+## 4. Arquivos-Modelo (Golden Examples — Copiar este Padrão)
+- **Backend / Domínio:** [ex.: `src/modules/orders/` — Hexagonal/Camadas, usa `DTO`/`record` e nunca expõe Entidade]
+- **Testes / UI:** [ex.: `tests/orders.test.ts`, `src/components/ui/`]
 
 ## 5. Fluxos Críticos (Nunca Quebrar)
 - [Fluxo 1 — ex.: Login + emissão de token]

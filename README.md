@@ -38,28 +38,28 @@ npx sdd-dev-flow install --yes
 
 ```mermaid
 flowchart LR
-    ADA["Ada (Orquestradora)"] --> ALAN["Alan (Escavador + Alma)"] --> MAR["Martin (Arquiteto + grill-me)"] --> GS{"Gate Spec"}
-    GS --> KENT["Kent (Planner + UX/UI)"] --> GP{"Gate Planner"} --> GRACE["Grace (Scribber)"]
+    ADA["Mark (Orquestradora)"] --> ALAN["Alan (Escavador + Alma)"] --> MAR["Martin (Arquiteto + grill-me)"] --> GS{"Gate Spec"}
+    GS --> KENT["Elon (Planner + UX/UI)"] --> GP{"Gate Planner"} --> GRACE["Grace (Scribber)"]
     GRACE --> LINUS["Linus (Coordenador)"] --> GD{"Gate Despacho Paralelo"}
-    GD --> W1["Onda Paralela: Don (UX) -> Dieter (UI) | Edgar (DB) | Bob #1..N (Backend) | Dan #1..N (Frontend)"]
-    W1 --> QACI["Margaret (QA) + Kelsey (CI)"] --> GUIDO["Guido (Reviewer)"] --> GM{"Gate PR/Merge"}
+    GD --> W1["Onda Paralela: Steve (UX) -> Dieter (UI) | Larry (DB) | Bob #1..N (Backend) | Dan #1..N (Frontend)"]
+    W1 --> QACI["Margaret (QA) + James (CI)"] --> GUIDO["Guido (Reviewer)"] --> GM{"Gate PR/Merge"}
 ```
 
 | Agente | Persona | O que faz em linguagem simples |
 | :--- | :--- | :--- |
-| **1. Orquestradora (`/sdd-flow`)** | **Ada** | Coordena o time, conduz gates humanos descritivos, salva `handoff.md` compacto e retoma sessões. |
+| **1. Orquestradora (`/sdd-flow`)** | **Mark** | Coordena o time, conduz gates humanos descritivos, salva `handoff.md` compacto e retoma sessões. |
 | **2. Escavador** | **Alan** | Extrai a **Alma do Projeto** (`project-soul.md`), stack, libs/componentes UI, padrões, testes e CI. |
 | **3. Arquiteto** | **Martin** | Transforma sua demanda em uma **Spec clara e testável** (com entrevista `grill-me` quando necessário). |
-| **4. Planner** | **Kent** | Fatia a Spec em tarefas ≤ 30 min **incluindo UX e UI no plano**, com `specialty`, `files_scope` e `spec_refs`. |
+| **4. Planner** | **Elon** | Fatia a Spec em tarefas ≤ 30 min **incluindo UX e UI no plano**, com `specialty`, `files_scope` e `spec_refs`. |
 | **5. Scribber** | **Grace** | Cadastra e atualiza o backlog no **Jira, Trello, GitHub, Linear** (dono + agentes) e `board.md` **após cada task**. |
 | **6. Coordenador** | **Linus** | Analisa dependências e `files_scope`, pede confirmação no **Gate de Despacho Paralelo** e dispara múltiplos devs juntos. |
-| **7. UX Designer** | **Don** | Desenha fluxos, estados (vazio/loading/erro/sucesso) e interações analisando libs e componentes reais. |
+| **7. UX Designer** | **Steve** | Desenha fluxos, estados (vazio/loading/erro/sucesso) e interações analisando libs e componentes reais. |
 | **8. UI Designer** | **Dieter** | Cria/estende o Design System com libs do projeto e skills como `impeccable` / `frontend-design`. |
-| **9. DB Specialist** | **Edgar** | Modela schemas, migrations reversíveis, índices e queries seguras (com gate quando crítico). |
+| **9. DB Specialist** | **Larry** | Modela schemas, migrations reversíveis, índices e queries seguras (com gate quando crítico). |
 | **10. Dev Senior Backend** | **Bob** | Implementa APIs, regras de negócio e testes backend com Clean Code (`Bob #1`, `#2`, `#3`... em paralelo). |
-| **11. Dev Senior Frontend** | **Dan** | Implementa telas reutilizando componentes reais e se comunicando diretamente com **Don (UX)** e **Dieter (UI)**. |
+| **11. Dev Senior Frontend** | **Dan** | Implementa telas reutilizando componentes reais e se comunicando diretamente com **Steve (UX)** e **Dieter (UI)**. |
 | **12. QA Independente** | **Margaret** | Testa a entrega integrada da Onda/História, ataca **casos de borda** e segurança, e emite parecer formal. |
-| **13. Continuous Integration** | **Kelsey** | Escreve/atualiza e executa a esteira automática de lint, build e testes. |
+| **13. Continuous Integration** | **James** | Escreve/atualiza e executa a esteira automática de lint, build e testes. |
 | **14. Reviewer Senior** | **Guido** | Cruza **Spec + Alma + Código + QA + CI + Rastreabilidade** (`traceability.md`) e aprova/reprova PRs. |
 
 ---

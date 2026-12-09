@@ -1,5 +1,5 @@
 interface:
-  display_name: "SDD Ada (Orquestrador)"
+  display_name: "SDD Mark (Orquestrador)"
   short_description: "Orquestra os 14 agentes do sdd-flow em ondas paralelas com gates humanos descritivos e rastreabilidade."
 policy:
   allow_implicit_invocation: true

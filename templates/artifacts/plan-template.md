@@ -10,8 +10,8 @@
 ## 2. Grafo de Dependências e Ondas Paralelas
 ```mermaid
 flowchart LR
-    T01["T01 [ux · Don] (15m)"] --> T02["T02 [ui · Dieter] (15m)"]
-    T03["T03 [db · Edgar] (20m)"] --> T04["T04 [backend · Bob] (25m)"]
+    T01["T01 [ux · Steve] (15m)"] --> T02["T02 [ui · Dieter] (15m)"]
+    T03["T03 [db · Larry] (20m)"] --> T04["T04 [backend · Bob] (25m)"]
     T02 --> T05["T05 [frontend · Dan] (25m)"]
     T04 --> T05
 ```

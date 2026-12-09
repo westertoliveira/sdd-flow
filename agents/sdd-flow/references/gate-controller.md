@@ -15,9 +15,9 @@ O **gate de execução** (`task` | `wave` | `history` | `epic`) controla o ritmo
 
 ## Gates Temáticos de Rastreabilidade
 
-- **🛑 Gate de Despacho Paralelo (`parallel_dispatch = true`):** Antes de **Linus** disparar 2+ agentes em paralelo, lista as tarefas sem dependência nem conflito de arquivo e pergunta se pode executar em paralelo, sequencial ou limitar.
-- **🛑 Gate de Design UX/UI (`design = true`):** Pausa após **Don (UX)** e **Dieter (UI)** entregarem os fluxos e a UI Spec da História, **antes** de **Dan (Frontend)** escrever código.
-- **🛑 Gate de Banco de Dados (`db_migration = true`):** Pausa quando **Edgar (DB)** sinaliza `critical_schema_change: true` (ex.: `DROP`, `ALTER` destrutivo ou impacto em dados existentes).
+- **🛑 Gate de Despacho Paralelo (`parallel_dispatch = false` por padrão):** Opcional. Se ativado (`true`), antes de **Linus** disparar 2+ agentes em paralelo, lista as tarefas sem dependência nem conflito de arquivo e pergunta se pode executar em paralelo, sequencial ou limitar.
+- **🛑 Gate de Design UX/UI (`design = true`):** Pausa após **Steve (UX)** e **Dieter (UI)** entregarem os fluxos e a UI Spec da História, **antes** de **Dan (Frontend)** escrever código.
+- **🛑 Gate de Banco de Dados (`db_migration = true`):** Pausa quando **Larry (DB)** sinaliza `critical_schema_change: true` (ex.: `DROP`, `ALTER` destrutivo ou impacto em dados existentes).
 
 ## Como alterar o ritmo em tempo real
 
@@ -40,7 +40,7 @@ Todo gate humano **deve** apresentar um resumo claro, sem jargão técnico solto
 > - **[Persona (Papel)]:** [entrega objetiva em 1 linha]
 >
 > **Testes, segurança e pontos de atenção:**
-> - [🟢/🟡/🔴 Parecer resumido de QA (Margaret), CI (Kelsey) ou impacto real de schema/design, traduzindo termos técnicos]
+> - [🟢/🟡/🔴 Parecer resumido de QA (Margaret), CI (James) ou impacto real de schema/design, traduzindo termos técnicos]
 >
 > **O que acontece se você aprovar agora:**
 > - [Próximo passo imediato do fluxo em 1 linha]

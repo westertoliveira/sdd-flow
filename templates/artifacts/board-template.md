@@ -6,4 +6,4 @@
 | :--- | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
 | E01 | Épico | ... | - | {{USER_NAME}} | - | Em andamento | - |
 | H01 | História | ... | `backend` | {{USER_NAME}} | - | Em andamento | - |
-| T01 | Tarefa | ... | `ux` | {{USER_NAME}} · Don (UX) | 20 min | Pendente | - |
+| T01 | Tarefa | ... | `ux` | {{USER_NAME}} · Steve (UX) | 20 min | Pendente | - |

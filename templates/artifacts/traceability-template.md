@@ -1,11 +1,17 @@
 # Matriz de Rastreabilidade — {{DEMAND_ID}}: {{TITLE}}
 
-> Liga cada requisito da Spec até a entrega, testes e aprovação humana. Atualizada por **Linus (Coordenador)** e **Grace (Scribber)**, auditada por **Guido (Reviewer)**.
+> Liga cada pedido da Spec até a entrega, testes, Jenkins local, PR e sua aprovação. Atualizada por **Linus (Coordenador)** e **Grace (Scribber)**, auditada por **Guido (Reviewer)**.
 
-| Req / CA (Spec) | História | Tarefa | Especialidade / Agente | Branch / Commit | QA (Margaret) | CI (Kelsey) | Gate Humano |
+## 1. Cobertura por Critério de Aceite (`CA-xx`)
+| Critério (Spec) | Descrição Simples | Tarefa(s) | Status Atual | Evidência / Teste |
+| :--- | :--- | :--- | :---: | :--- |
+| `CA-01` | ... | `T01`, `T02` | 🟡 Em Execução | — |
+
+## 2. Rastreio por Tarefa
+| Req / CA (Spec) | História | Tarefa | Especialidade / Agente | Branch / Commit | QA (Margaret) | CI / Jenkins (James) | Gate Humano |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `RF-01` / `CA-01` | `H01` | `T01` | `ux` (Don) | — | — | — | ⏳ Pendente |
-| `RF-01` / `CA-02` | `H01` | `T02` | `database` (Edgar) | — | — | — | ⏳ Pendente |
+| `RF-01` / `CA-01` | `H01` | `T01` | `ux` (Steve) | — | — | — | ⏳ Pendente |
+| `RF-01` / `CA-02` | `H01` | `T02` | `database` (Larry) | — | — | — | ⏳ Pendente |
 
-## Registro de Aprovações Humanas (`gates-log.jsonl`)
+## 3. Registro de Aprovações Humanas (`gates-log.jsonl`)
 - *(Preenchido automaticamente nos gates de Spec, Planner, Despacho Paralelo, Design, DB, Onda, História e Épico.)*

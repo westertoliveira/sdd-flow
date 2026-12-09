@@ -1,6 +1,6 @@
 # Protocolo de Delegação para Subagentes (`sdd-flow`)
 
-**Ada (`sdd-flow`)** é a **Orquestradora leve**. Ela **não** executa diretamente o trabalho técnico dos 13 especialistas quando o harness atual oferecer ferramenta de subagente.
+**Mark (`sdd-flow`)** é a **Orquestradora leve**. Ela **não** executa diretamente o trabalho técnico dos 13 especialistas quando o harness atual oferecer ferramenta de subagente.
 
 ## 1. Mapa de Ferramenta por Harness
 
@@ -17,7 +17,7 @@
 
 1. **Um subagente por papel/tarefa:** Nunca misture Dev + QA + Reviewer no mesmo subagente. **Margaret (QA)** e **Guido (Reviewer)** DEVEM rodar em subagentes novos e limpos.
 2. **Paralelismo Seguro em Ondas (`Linus`):** Tarefas *dependentes* são sempre sequenciais; tarefas *independentes* da mesma Onda (sem interseção de `files_scope` ou com worktree/branch isolada) são disparadas em paralelo pelo **Linus (`sdd-coordinator`)** após o Gate de Despacho Paralelo.
-3. **Context Slice (Economia de Tokens):** Nunca copie arquivos inteiros no prompt — passe sempre `_sdd/context/project-soul.md` (≤ 60 linhas), `handoff.md` (≤ 45 linhas), e apenas os caminhos/trechos exatos da tarefa `Txx`.
+3. **Context Slice + Amostragem Local (Economia de Tokens):** Nunca copie arquivos inteiros no prompt — passe sempre `_sdd/context/project-soul.md` (≤ 60 linhas), `lessons-learned.md` (se existir, ≤ 25 linhas), `handoff.md` (≤ 45 linhas), e apenas os caminhos/trechos exatos da tarefa `Txx`. Cada dev lê no máximo **1–2 arquivos vizinhos** do módulo para espelhar a arquitetura (Camadas/Hexagonal, DTO/`record` vs Entidade) sem varrer o repositório.
 
 ## 3. Template Obrigatório de Prompt para Delegação
 
@@ -41,17 +41,17 @@ Você está atuando como **[Persona] ([Papel])** no fluxo sdd-flow.
 
 | Persona | Papel | `Role` sugerido | Caminho do Skill |
 | :--- | :--- | :--- | :--- |
-| **Ada** | Orquestradora Central | *(sessão principal)* | `sdd-flow/SKILL.md` |
+| **Mark** | Orquestradora Central | *(sessão principal)* | `sdd-flow/SKILL.md` |
 | **Alan** | Escavador de Contexto & Alma | `SDD Alan (Escavador)` | `sdd-escavador/SKILL.md` |
 | **Martin** | Arquiteto de Spec (`grill-me`) | `SDD Martin (Arquiteto)` | `sdd-arquiteto/SKILL.md` |
-| **Kent** | Planner Incremental | `SDD Kent (Planner)` | `sdd-planner/SKILL.md` |
+| **Elon** | Planner Incremental | `SDD Elon (Planner)` | `sdd-planner/SKILL.md` |
 | **Grace** | Scribber (Jira/Trello/Board) | `SDD Grace (Scribber)` | `sdd-scribber/SKILL.md` |
 | **Linus** | Coordenador de Execução Paralela | `SDD Linus (Coordenador)` | `sdd-coordinator/SKILL.md` |
-| **Don** | UX Designer | `SDD Don (UX Designer)` | `sdd-ux-design/SKILL.md` |
+| **Steve** | UX Designer | `SDD Steve (UX Designer)` | `sdd-ux-design/SKILL.md` |
 | **Dieter** | UI Designer | `SDD Dieter (UI Designer)` | `sdd-ui-design/SKILL.md` |
-| **Edgar** | Especialista em Banco de Dados | `SDD Edgar (DB Specialist)` | `sdd-db-specialist/SKILL.md` |
+| **Larry** | Especialista em Banco de Dados | `SDD Larry (DB Specialist)` | `sdd-db-specialist/SKILL.md` |
 | **Bob** | Dev Senior Backend (`#1`, `#2`, `#3`...) | `SDD Bob #N (Dev Backend)` | `sdd-dev-senior-backend/SKILL.md` |
 | **Dan** | Dev Senior Frontend (`#1`, `#2`...) | `SDD Dan #N (Dev Frontend)` | `sdd-dev-senior-frontend/SKILL.md` |
 | **Margaret** | QA Independente | `SDD Margaret (QA)` | `sdd-qa/SKILL.md` |
-| **Kelsey** | Continuous Integration | `SDD Kelsey (CI)` | `sdd-ci/SKILL.md` |
+| **James** | Continuous Integration | `SDD James (CI)` | `sdd-ci/SKILL.md` |
 | **Guido** | Reviewer Senior | `SDD Guido (Reviewer)` | `sdd-reviewer/SKILL.md` |

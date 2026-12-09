@@ -24,7 +24,7 @@ Em todo cadastro ou atualização no Jira, Trello, GitHub, Linear e `board.md`:
 1. **Responsável / Assignee = Dono do Projeto:**
    - Atribua o card/issue ao **usuário dono do projeto** (use o usuário autenticado no MCP/CLI do tracker para o campo `assignee`/`accountId`, e registre `user_name` de `.sdd-flow/state.json` no `board.md` e `backlog.json`).
 2. **Agentes trabalhando na Task (Rastreabilidade de Execução):**
-   - Registre todos os agentes/personas que estão atuando ou atuaram naquela tarefa (ex.: `Don (UX)`, `Edgar (DB)`, `Bob #1 (Backend)`, `Dan (Frontend)`, `Margaret (QA)`) em:
+   - Registre todos os agentes/personas que estão atuando ou atuaram naquela tarefa (ex.: `Steve (UX)`, `Larry (DB)`, `Bob #1 (Backend)`, `Dan (Frontend)`, `Margaret (QA)`) em:
      - **Labels/Tags** do card (ex.: `agent:bob`, `specialty:backend`);
      - **Seção *"Time de Agentes na Task"*** na descrição/comentário do card no Jira/Trello/GitHub/Linear;
      - **Coluna `Dono / Agentes`** em `_sdd/demands/<id>/board.md`.
@@ -40,17 +40,26 @@ Leia `references/adapters.md` e siga esta ordem de prioridade (sem nunca travar 
    - Atualize `_sdd/demands/<id>/board.md` usando `.sdd-flow/templates/board-template.md`.
    - Gere/atualize `_sdd/demands/<id>/exports/jira.csv` e `_sdd/demands/<id>/exports/trello.json` para importação em 1 clique caso o usuário esteja sem integração ativa.
 
-## Momentos em que você é acionada (Obrigatório após cada tarefa)
+## Momentos em que você é acionada (Obrigatório — NUNCA pular ao fim de cada task)
 
-1. **Cadastro inicial (logo após Gate do Planner):**
-   - Crie Épicos → Histórias → Tarefas (incluindo UX, UI, DB, Backend e Frontend) → Subtarefas preservando hierarquia, especialidade e estimativas (`<= 30 min`).
-   - Defina o dono como Assignee e adicione labels de especialidade (`specialty:ux`, `specialty:database`, etc.).
+1. **Após Spec do Martin (`specification`):** se já houver card do Épico/História, mova para **Especificação**.
+2. **Cadastro inicial (logo após Gate do Elon / Planner):**
+   - Crie Épicos → Histórias → Tarefas (UX, UI, DB, Backend e Frontend) → Subtarefas no status **`backlog`** (**Backlog**).
+   - **Conteúdo obrigatório em todo card (Épico, História e Tarefa):**
+     - **Descrição clara:** copie `description` do `backlog.json` explicando em linguagem fácil o que será feito.
+     - **Critérios de Aceite:** liste em checklist todos os itens de `acceptance_criteria`.
+     - **Responsável + Agentes:** defina o dono (`user_name` / usuário autenticado) como Assignee e adicione labels de especialidade (`specialty:ux`, `specialty:database`, etc.).
    - Salve o `external_id` retornado em `backlog.json` para evitar duplicações (**idempotência obrigatória**).
-2. **Início de Onda/Tarefa (`Linus` despachando agentes):**
-   - Atualize a task para `Em Andamento` (`in_progress`) e registre o agente/persona alocado (ex.: `agent:bob-1`, `Bob #1 (Backend)`).
-3. **Ao final de CADA tarefa concluída por qualquer agente (Don, Dieter, Edgar, Bob, Dan, Margaret, Kelsey, Guido):**
-   - Atualize imediatamente o status no Jira/Trello/GitHub/Linear e no `board.md` (`Em QA` / `Em Revisão` / `Concluído`).
-   - Publique comentário curto em linguagem simples com o resumo da entrega, quais agentes atuaram, parecer do QA, status do CI e link da branch/PR.
+3. **Início de Onda/Tarefa (`in_progress` → Em Progresso):**
+   - Mova a task (e a História/Épico pai, se ainda estiver em `backlog`) para **Em Progresso** e registre o agente/persona alocado (`agent:bob-1`, `Bob #1 (Backend)`).
+4. **Ao final de CADA tarefa concluída por qualquer agente (OBRIGATÓRIO):**
+   - **Nunca esqueça de atualizar o Trello/Jira/GitHub/Linear e o `board.md` ao término de cada task!**
+   - Mova a task para **`ready_for_test` (Pronto para Testes)** e publique comentário curto com: *o que foi entregue*, *o que deu certo (`🟢`)*, *o que deu errado/atenção (`🔴`/`🟡`)*, *agentes que atuaram* e **evidências clicáveis** (hash do commit, caminho de `tasks/<Txx>-summary.md`, resultado do Jenkins local e link do PR quando houver).
+5. **Transições de Qualidade e Entrega:**
+   - **QA (`in_qa` → QA)** quando **Margaret** iniciar/validar;
+   - **Review (`in_review` → Review)** quando **Guido** revisar (com parecer do QA + **James/Jenkins**);
+   - **PR Aberto (`pr_open` → PR Aberto)** assim que o Pull Request for aberto no GitHub (anexando o link do PR no card);
+   - **Concluído (`done` → Concluído)** após aprovação/merge final.
 
 ## Saída
 

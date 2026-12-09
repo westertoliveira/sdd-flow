@@ -16,6 +16,7 @@ const commands = {
   update:       () => import('../lib/commands/update.js'),
   status:       () => import('../lib/commands/status.js'),
   gate:         () => import('../lib/commands/gate.js'),
+  validate:     () => import('../lib/commands/validate.js'),
   doctor:       () => import('../lib/commands/doctor.js'),
   mcp:          () => import('../lib/commands/mcp.js'),
   'add-engine': () => import('../lib/commands/add-engine.js'),
@@ -34,7 +35,8 @@ if (!command || command === '--help' || command === '-h') {
     install             Instala o sdd-flow e todos os agentes no projeto atual
                         Opções: --yes (instalação rápida com padrões detectados)
     status              Mostra demanda ativa, progresso e modo de gate atual
-    gate [modo]         Consulta ou altera o gate de execução: task | history | epic
+    gate [modo]         Consulta ou altera o gate de execução: task | wave | history | epic
+    validate            Valida backlog.json, dependências e limites de tokens
     doctor              Verifica saúde da instalação, harnesses, Git e Scribber
     mcp [list|add]      Conecta MCPs úteis (Jira, Trello, Figma, Pencil.dev, IntelliJ, Playwright...)
     update              Atualiza agentes e templates intactos (preserva suas edições)
@@ -43,12 +45,17 @@ if (!command || command === '--help' || command === '-h') {
 
   Comandos principais no chat da IA (após instalar):
     /sdd-flow                     Inicia ou retoma o fluxo guiado por specs
+    /sdd-flow status              Linus responde em que pé está, o que foi feito e o que falta
     /sdd-flow gate task           Mais controle (pausa a cada tarefa de até 30 min)
+    /sdd-flow gate wave           Paralelo controlado (pausa ao final de cada onda)
     /sdd-flow gate history        Equilibrado (pausa ao final de cada história)
     /sdd-flow gate epic           Mais rápido (pausa ao final de cada épico)
+    /sdd-flow design-system       Catálogo de componentes e showroom dev-only
+    /sdd-flow hotfix <bug>        Correção rápida com teste de regressão, QA e PR
+    /sdd-flow rollback <Txx>      Reverte com segurança commits de uma tarefa/onda
     /sdd-flow pause | resume      Pausa a demanda atual ou retoma uma pausada
-    /sdd-flow sync                Atualiza o mapa do projeto após entregas
-    /sdd-flow-help                Explica todos os 11 agentes em linguagem simples
+    /sdd-flow sync                Atualiza a alma e o mapa do projeto após entregas
+    /sdd-flow-help                Explica todos os 14 agentes e personas em linguagem simples
   `);
   process.exit(0);
 }

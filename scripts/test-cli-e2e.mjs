@@ -50,13 +50,13 @@ try {
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md')), 'Planner instalado em .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml')), 'openai.yaml transportado para .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-coordinator', 'SKILL.md')), 'Coordenador (Linus) instalado');
-  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-db-specialist', 'SKILL.md')), 'DB Specialist (Edgar) instalado');
+  check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-db-specialist', 'SKILL.md')), 'DB Specialist (Larry) instalado');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-dev-senior-backend', 'SKILL.md')), 'Dev Senior Backend (Bob) instalado');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-dev-senior-frontend', 'SKILL.md')), 'Dev Senior Frontend (Dan) instalado');
   check(existsSync(join(tmpProject, '_sdd', 'context')), 'Estrutura _sdd/ criada');
 
   const cfgInit = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
-  check(/parallel_dispatch = true/.test(cfgInit) && /max_parallel_devs = 3/.test(cfgInit), 'config.toml contém gates de paralelismo e max_parallel_devs');
+  check(/parallel_dispatch = false/.test(cfgInit) && /max_parallel_devs = 3/.test(cfgInit), 'config.toml contém gates de paralelismo e max_parallel_devs');
 
   // Verificar lockstep pós-transporte
   const plannerSkill = readFileSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md'), 'utf8');
@@ -86,9 +86,11 @@ try {
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
   check(state.gate_mode === 'epic', 'gate epic atualizado com sucesso');
 
-  // 4. status e doctor
+  // 4. status, validate e doctor
   const statusOut = runCli(tmpProject, ['status']);
   check(statusOut.includes('Gate ativo:') && statusOut.includes('epic'), 'status exibiu gate ativo atualizado');
+  const validateOut = runCli(tmpProject, ['validate']);
+  check(validateOut.includes('Validação concluída'), 'validate executou com sucesso');
   const doctorOut = runCli(tmpProject, ['doctor']);
   check(doctorOut.includes('Instalação detectada') && doctorOut.includes('Arquivos íntegros'), 'doctor validou integridade do ambiente');
 

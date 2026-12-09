@@ -9,16 +9,19 @@
 | **Tarefa (`T01`)** | `Task` ou `Sub-task` | Card ou Checklist item | Sub-issue / Item da tasklist | Sub-issue |
 | **Subtarefa (`ST01.1`)** | Checklist / descrição da tarefa | Item de Checklist no Card | Checkbox `- [ ]` no corpo | Checkbox no corpo |
 
-## Mapeamento de Status
+## Mapeamento de Status (Épicos, Histórias e Tarefas)
 
-| `backlog.json` | Coluna / Status Padrão |
-| :--- | :--- |
-| `pending` | A Fazer / To Do |
-| `in_progress` | Em Andamento / In Progress |
-| `in_qa` | Em QA / Testing |
-| `in_review` | Em Revisão / Code Review |
-| `blocked` | Bloqueado / Reprovado |
-| `done` | Concluído / Done |
+| `backlog.json` | Coluna / Status nos Quadros (Jira, Trello, GH, Linear, `board.md`) | Quando entra |
+| :--- | :--- | :--- |
+| `backlog` | **Backlog** | Planejado pelo **Elon (Planner)** |
+| `specification` | **Especificação** *(desenhado pelo Arquiteto)* | Spec criada/aprovada pelo **Martin (Arquiteto)** |
+| `in_progress` | **Em Progresso** | Agentes (**Steve/Dieter/Larry/Bob/Dan**) trabalhando |
+| `ready_for_test` | **Pronto para Testes** | Dev concluiu a tarefa e gerou resumo |
+| `in_qa` | **QA** | **Margaret (QA)** validando + **James (CI/Jenkins)** |
+| `in_review` | **Review** | **Guido (Reviewer Senior)** auditando |
+| `pr_open` | **PR Aberto** | Pull Request criado no GitHub aguardando merge |
+| `done` | **Concluído** | Merge aprovado e entregue |
+| `blocked` | **Bloqueado** | Falha em QA/CI/Jenkins ou aguardando decisão humana |
 
 ## Atribuição de Dono e Agentes por Plataforma
 
