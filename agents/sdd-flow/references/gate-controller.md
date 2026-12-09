@@ -2,7 +2,10 @@
 
 Os gates de **Spec**, **Planner** e **Merge/PR final** são sempre obrigatórios.
 Os gates de **Despacho Paralelo**, **Design UX/UI** e **Banco de Dados (DB Migration)** são configuráveis em `.sdd-flow/config.toml` (`true` por padrão para máxima rastreabilidade).
-O **gate de execução** (`task` | `wave` | `history` | `epic`) controla o ritmo do loop e pode ser alterado **a qualquer momento** pelo usuário.
+O **gate de execução** (`task` | `wave` | `history` | `epic`) controla o ritmo do loop e tem **`history` como padrão**. Logo após a aprovação do Planner (antes de iniciar o desenvolvimento), **Mark** pergunta se o usuário quer:
+1. **Manter o padrão (`history`)** ou acompanhar por **`task`**, **`wave`** ou **`epic`**;
+2. **Aprovar antes de disparar tasks em paralelo** (`parallel_dispatch = true` para controle manual por Onda) ou deixar **Linus** rodar em paralelo direto conforme o plano (`false`).
+E ambos podem ser alterados **a qualquer momento** depois.
 
 ## Modos de Ritmo Disponíveis
 

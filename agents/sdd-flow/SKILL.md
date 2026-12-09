@@ -67,6 +67,10 @@ Sequência do pipeline:
    - **🛑 GATE OBRIGATÓRIO DE SPEC:** Nunca avance para o Planner sem aprovação explícita do usuário.
 3. **Elon — Planner (`sdd-planner`)** — Fatia a Spec aprovada em tarefas de **≤ 30 minutos**, **verticais e incrementais**, já incluindo tarefas explícitas de **`ux`** e **`ui`** no plano, com `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `plan.md` e `backlog.json`.
    - **🛑 GATE OBRIGATÓRIO DE PLANNER:** Nunca inicie implementação sem aprovação explícita do usuário.
+   - **Escolha rápida de ritmo e paralelismo antes de começar a desenvolver:** Logo após o Planner ser aprovado (e antes de **Linus** iniciar a primeira Onda), pergunte em 4 linhas ao usuário:
+     1. *"Deseja **manter o padrão (`history`)**, ou prefere acompanhar os gates por **`task`**, **`wave`** ou **`epic`**?"*
+     2. *"Quer **aprovar antes de o Linus disparar tasks em paralelo** (`parallel_dispatch = true`), ou pode rodar em paralelo direto conforme o plano?"*
+     (Atualize `gate_mode` / `execution_level` e `parallel_dispatch` em `.sdd-flow/config.toml` conforme a resposta.)
 4. **Grace — Scribber (`sdd-scribber`)** — Cadastra todo o backlog no Jira/Trello/GitHub/Linear (atribuindo ao **dono `user_name`** + labels de agentes/especialidade) e inicializa `board.md` e `traceability.md`.
 5. **Execução Paralela em Ondas — Linus (`sdd-coordinator`):**
    - **Linus** avalia `backlog.json`, identifica tarefas independentes e sem conflito de `files_scope` e apresenta o **🛑 Gate de Despacho Paralelo** (`parallel_dispatch = true`) para o usuário aprovar o lote.
