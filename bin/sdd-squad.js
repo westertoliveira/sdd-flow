@@ -29,34 +29,36 @@ if (!command || command === '--help' || command === '-h') {
 
   sdd-squad v${pkg.version}
 
-  Uso: npx sdd-squad <comando>
+  Uso: npx sdd-squad <comando>   (ou "squad <comando>")
 
   Comandos:
-    install             Instala o sdd-squad e os 14 agentes no projeto atual
-                        Opções: --yes (instalação rápida com padrões detectados)
-    status              Mostra demanda ativa, progresso (tasks/subtasks) e gate atual
-    gate [modo]         Consulta ou altera o gate: task (padrão) | autopilot
-    validate            Valida backlog.json, dependências, subtasks e limites de linhas
-    doctor              Verifica saúde da instalação, harnesses, Git e Scribber
-    mcp [list|add]      Conecta MCPs úteis (Jira, Trello, Figma, Stitch, IntelliJ, Playwright...)
-    update              Atualiza agentes/templates e migra projetos v1 para v2
-    add-engine          Adiciona suporte a mais harnesses (Claude, Codex, Gemini, etc.)
-    uninstall           Remove o sdd-squad do projeto com segurança
+    install                       Instala o sdd-squad e os 14 agentes no projeto atual
+                                  Opções: --yes (instalação rápida com padrões detectados)
+    status [agente]               Mostra progresso (tasks/subtasks), retomada ou report de um agente
+    <agente> status               Atalho: report direto do agente (ex: squad arquiteto status)
+    gate [modo]                   Consulta ou altera o gate: task (padrão) | autopilot
+    validate [--phase p] [--diff] Valida fases Kiro (requirements|design|tasks), cobertura e files_scope
+    doctor                        Verifica saúde da instalação, harnesses, Git e Scribber
+    mcp [list|add]                Conecta MCPs (Jira, Trello, Figma, Stitch, IntelliJ, Playwright...)
+    update [--clean]              Atualiza agentes/templates, migra v1→v2 e limpa arquivos obsoletos
+    add-engine                    Adiciona suporte a mais harnesses (Claude, Codex, Gemini, etc.)
+    uninstall                     Remove o sdd-squad do projeto com segurança
 
   Comandos principais no chat da IA (após instalar):
-    /sdd                          Inicia ou retoma o fluxo (requirements → design → tasks)
-    /sdd status                   Linus responde em que pé está, o que foi feito e o que falta
-    /sdd gate task                Padrão: pausa para aprovação após cada Task
-    /sdd gate autopilot           Contínuo: executa ondas, CI, QA e Review até o PR final
-    /sdd design-system            Catálogo de componentes e showroom dev-only
-    /sdd hotfix <bug>             Correção rápida com teste de regressão, QA e PR
-    /sdd investigate <fluxo>      Analisa fluxo em modo somente leitura (gera mapa e invariantes)
-    /sdd refactor <alvo>          Melhora código mantendo comportamento (com baseline + QA/CI)
-    /sdd pr-status                Verifica checks do CI remoto e comentários de review no PR
-    /sdd rollback <Txx>           Reverte com segurança commits de uma tarefa/onda
-    /sdd pause | resume           Pausa a demanda atual ou retoma uma pausada
-    /sdd sync                     Atualiza a alma, arquitetura e mapa do projeto
-    /sdd-flow-help                Explica todos os 14 agentes e personas em linguagem simples
+    /squad                        Inicia ou retoma o fluxo (requirements → design → tasks)
+    /squad status                 Mostra em que pé está, o que foi feito e o que falta
+    /squad <agente> [status]      Report ou ação direta de um agente (ex: /squad arquiteto status)
+    /squad gate task              Padrão: pausa após cada Task (resumo ✅, diff recolhível e DESFAZER)
+    /squad gate autopilot         Contínuo: executa ondas, CI, QA e Review até o Gate 4 (PR/Merge)
+    /squad investigate <fluxo>    Analisa fluxo em modo somente leitura (gera mapa e invariantes)
+    /squad refactor <alvo>        Melhora código mantendo comportamento (baseline + CI + QA)
+    /squad pr-status              Verifica checks do CI remoto e comentários de review no PR
+    /squad design-system          Catálogo de componentes e showroom dev-only
+    /squad hotfix <bug>           Correção rápida com teste de regressão, CI, QA e PR
+    /squad rollback <Txx>         Reverte com segurança commits de uma tarefa/onda
+    /squad pause | resume         Pausa a demanda atual ou retoma uma pausada
+    /squad sync                   Atualiza Alma e Steering (product, tech, structure e módulos)
+    /squad help                   Explica todos os 14 agentes e personas em linguagem simples
   `);
   process.exit(0);
 }

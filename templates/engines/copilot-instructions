@@ -1,6 +1,6 @@
 <!-- sdd-squad -->
 # sdd-squad Instructions (GitHub Copilot)
 
-Quando o usuário pedir `/sdd` ou `sdd-squad`, siga `.agents/skills/sdd/SKILL.md` e respeite todos os gates humanos configurados.
+Quando o usuário pedir `/squad` ou `sdd-squad`, siga `.agents/skills/squad/SKILL.md` e respeite todos os gates humanos configurados.
 
 {{SDD_FLOW_POLICY}}

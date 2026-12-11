@@ -46,7 +46,7 @@ try {
   check(existsSync(join(tmpProject, 'CLAUDE.md')), 'CLAUDE.md criado');
   check(existsSync(join(tmpProject, 'AGENTS.md')), 'AGENTS.md criado');
   check(existsSync(join(tmpProject, 'GEMINI.md')), 'GEMINI.md criado');
-  check(existsSync(join(tmpProject, '.claude', 'skills', 'sdd', 'SKILL.md')), 'Orquestrador instalado em .claude/skills/');
+  check(existsSync(join(tmpProject, '.claude', 'skills', 'squad', 'SKILL.md')), 'Orquestrador (/squad) instalado em .claude/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md')), 'Planner instalado em .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml')), 'openai.yaml transportado para .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-coordinator', 'SKILL.md')), 'Coordenador (Linus) instalado');

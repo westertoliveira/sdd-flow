@@ -64,14 +64,14 @@ for (const name of skillDirs) {
 
   if (!claudeUserOnly) {
     modelInvokedCount++;
-    if (name !== 'sdd') {
-      fail(`${name}: apenas o orquestrador "sdd" deve ser model-invoked`);
+    if (name !== 'squad') {
+      fail(`${name}: apenas o orquestrador "squad" deve ser model-invoked`);
     }
   }
 }
 
 if (modelInvokedCount === 1) {
-  pass(`Lockstep de invocação íntegro (apenas sdd é model-invoked; ${skillDirs.length - 1} skills são user/orchestrator-invoked)`);
+  pass(`Lockstep de invocação íntegro (apenas squad é model-invoked; ${skillDirs.length - 1} skills são user/orchestrator-invoked)`);
 }
 
 // Verificar templates de engines

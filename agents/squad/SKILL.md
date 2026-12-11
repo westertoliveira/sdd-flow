@@ -1,6 +1,6 @@
 ---
-name: sdd
-description: Orquestrador central do sdd-squad (Mark). Coordena os 14 agentes especializados (Alan, Martin, Elon, Grace, Linus, Steve, Dieter, Larry, Bob, Dan, Margaret, James e Guido) no fluxo requirements → design → tasks com execução paralela, subtasks e gates (task | autopilot). Use quando o usuário digitar "/sdd", "/sdd-squad" ou "/sdd-flow".
+name: squad
+description: Orquestrador central do sdd-squad (Mark). Coordena os 14 agentes especializados (Alan, Martin, Elon, Grace, Linus, Steve, Dieter, Larry, Bob, Dan, Margaret, James e Guido) no fluxo requirements → design → tasks com execução paralela, subtasks e gates (task | autopilot). Use quando o usuário digitar "/squad", "/squad" ou "/squad".
 license: MIT
 compatibility: Claude Code, Antigravity, Codex, OpenCode, Gemini CLI, Cursor e demais harnesses compatíveis com Agent Skills.
 metadata:
@@ -27,16 +27,18 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
    - Atualize `.sdd-flow/state.json` (`gate_mode`) e `.sdd-flow/config.toml` (`execution_level`).
    - Confirme em 2 linhas o novo ritmo (`task` = pausa após cada task; `autopilot` = contínuo até PR final) e continue exatamente de onde estava.
 2. **`pause`**
-   - Salve o estado atual, atualize `_sdd/demands/<id>/handoff.md`, mova `active_demand` para `paused_demands` em `.sdd-flow/state.json` e libere para iniciar outra demanda.
+   - Salve o estado atual, atualize `_sdd/specs/<id>/handoff.md`, mova `active_demand` para `paused_demands` em `.sdd-flow/state.json` e libere para iniciar outra demanda.
 3. **`resume [id]`**
    - Liste `paused_demands`, permita escolher qual retomar, restaure como `active_demand` e siga `references/step-02-resume.md`.
 4. **`amend <descrição>`**
    - Registre o ajuste na seção `## 5. Emendas Registradas` de `_sdd/specs/<id>/requirements.md` (ou `spec.md` em demandas legadas), avalie com o usuário se exige atualizar `design.md` e `tasks.md` / `backlog.json` do **Elon (Planner)**, e só então devolva para execução.
 5. **`sync`**
    - Acione **Alan (`sdd-escavador`)** em modo **atualização incremental** para sincronizar `_sdd/context/project-soul.md`, `project-profile.json` e `project-map.md`.
-6. **`status [arquiteto]` | `qual o status` | `em que pé está`**
-   - Se o usuário pedir **`status arquiteto`** (ou `status martin`), apresente o report consolidado do desenvolvimento atual: **% concluída (tasks e subtasks)**, **tarefas em andamento**, **o que falta**, e links clicáveis (`file://`) para `requirements.md`, `design.md` e `tasks.md`.
-   - Caso contrário, delegue para **Linus (`sdd-coordinator`)** em modo **Consulta de Status** para responder em linguagem fácil.
+6. **`status [agente]` | `<agente> [status]` | `qual o status` | `em que pé está`**
+   - Se o usuário digitar `/squad arquiteto status` (ou `/squad status arquiteto` / `/squad martin`), apresente o report consolidado do desenvolvimento atual: **% concluída (tasks e subtasks)**, **tarefas em andamento**, **o que falta**, e links clicáveis (`file://`) para `requirements.md`, `design.md` e `tasks.md`.
+   - Se o usuário digitar `/squad <agente> status` (ex.: `/squad bob status`, `/squad dan status`), mostre o report das tarefas e subtasks daquele agente.
+   - Se o usuário digitar `/squad <agente>` com uma instrução direta, delegue diretamente para o `SKILL.md` daquela persona.
+   - Caso contrário, delegue para **Linus (`sdd-coordinator`)** em modo **Consulta de Status**.
 7. **`design-system` | `biblioteca de componentes`**
    - Acione **Alan (`sdd-escavador`)** para catalogar componentes existentes em `_sdd/design-system/components-catalog.md` → **Dieter (`sdd-ui-design`)** para gerar/atualizar o Design System (`design-system.md` + `tokens.json`) seguindo o padrão atual ou a partir do pedido → e, se o usuário quiser a tela visual, **Dan (`sdd-dev-senior-frontend`)** gera a página de **Biblioteca de Componentes apenas em modo DEV** (bloqueada em produção).
 8. **`hotfix <descrição>`**
@@ -44,11 +46,11 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
 9. **`rollback <Txx|Onda>`**
    - Reverte com segurança os commits atômicos da tarefa/onda informada (usando `git revert`, nunca `git reset --hard`), volta o status em `backlog.json` para `backlog`, atualiza `live-status.md` + `traceability.md` e aciona **Grace (`sdd-scribber`)** para atualizar Jira/Trello/Board.
 10. **`ajuda` | `help`**
-   - Leia `sdd-flow-help/SKILL.md` e apresente o guia simples dos 14 agentes.
+   - Leia `squad-help/SKILL.md` e apresente o guia simples dos 14 agentes.
 11. **`investigate <fluxo ou módulo>`** *(inspirado no `sandeco/reversa`)*
    - **100% somente leitura** (não edite nenhum código-fonte).
    - Use **Alan (`sdd-escavador`) + Martin (`sdd-arquiteto`)** para rastrear entrada → cadeia de chamadas → regras implícitas → riscos do fluxo pedido.
-   - Salve o relatório em `_sdd/investigations/<slug>.md` usando `.sdd-flow/templates/investigation-template.md`, exiba link clicável `file://` e pergunte se o usuário quer abrir um `/sdd` ou `/sdd refactor` a partir dele.
+   - Salve o relatório em `_sdd/investigations/<slug>.md` usando `.sdd-flow/templates/investigation-template.md`, exiba link clicável `file://` e pergunte se o usuário quer abrir um `/squad` ou `/squad refactor` a partir dele.
 12. **`refactor <alvo ou fluxo>`** *(inspirado no `/reversa-refactor` ancorado em `project-soul.md`)*
    - **Objetivo:** melhorar estrutura, legibilidade ou modularidade **mantendo exatamente a mesma funcionalidade**.
    - **Baseline obrigatório:** rode **James (CI)** antes de mexer para garantir testes verdes (se não houver cobertura no alvo, peça teste de caracterização primeiro).
@@ -71,31 +73,37 @@ Antes de acionar o primeiro especialista, leia `references/subagent-delegation.m
 - Informe em 1 linha: *"Delegando subagente **[Persona] ([Papel])** para [escopo curto]..."*
 - Passe sempre o **Context Slice mínimo** (`project-soul.md` + `handoff.md` + caminhos exatos da etapa).
 
-Sequência do pipeline:
+Sequência rigorosa do pipeline (Padrão Kiro — 1 arquivo por fase, 1 gate por arquivo):
 
-1. **Alan — Escavador (`sdd-escavador`)** — Executa automaticamente se `_sdd/context/project-soul.md` ou `_sdd/steering/` não existirem. Extrai a **Alma do Projeto** (`project-soul.md` ≤ 60 linhas), **Steering de Projeto** (`_sdd/steering/{product,tech,structure}.md` ≤ 45 linhas cada), **Steering de Módulo** sob demanda (`_sdd/steering/modules/<modulo>.md`), stack, libs/componentes UI, testes e CI.
-2. **Martin — Arquiteto (`sdd-arquiteto`)** — Recebe a demanda + alma/arquitetura do projeto e cria `_sdd/specs/<id>/requirements.md` (padrão EARS `REQ-xx`/`AC-xx.y`, usando **`grill-me`** quando houver ambiguidade) e `_sdd/specs/<id>/design.md` (com *Reviewed Design Loop* automático antes do gate).
-   - **🛑 GATE 1 OBRIGATÓRIO (`requirements.md` + `design.md`):** Nunca avance para o Planner sem aprovação explícita do usuário.
-3. **Elon — Planner (`sdd-planner`)** — Fatia `requirements.md` + `design.md` aprovados em **funcionalidades verticais únicas e testáveis** (1 Task = 1 funcionalidade completa, com **subtasks `STxx.y`** como checklist interno), já incluindo tarefas explícitas de **`ux`** e **`ui`** quando aplicável, `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `_sdd/specs/<id>/tasks.md` e `backlog.json`.
-   - **🛑 GATE 2 OBRIGATÓRIO (`tasks.md`):** Nunca inicie implementação sem aprovação explícita do usuário.
-   - **Escolha rápida de ritmo (apenas 2 modos):** Logo após aprovar `tasks.md`, pergunte em 2 linhas:
-     *"Deseja manter o padrão **`task`** (pausa a cada tarefa) ou rodar em **`autopilot`** (executa tudo até o Gate final de PR)?"*
-     (Atualize `gate_mode` / `execution_level` em `.sdd-flow/config.toml` e `.sdd-flow/state.json`.)
-4. **Grace — Scribber (`sdd-scribber`)** — Cadastra todo o backlog (Épicos, Histórias, **Tasks** e **Subtasks** em checklists/subtasks nativas) no Jira/Trello/GitHub/Linear e mantém `_sdd/specs/<id>/tasks.md` e `board.md` sincronizados.
-5. **Execução Paralela em Ondas (estilo Ralph — 1 task limpa por vez) — Linus (`sdd-coordinator`):**
-   - **Linus** avalia `backlog.json`, identifica tarefas independentes sem conflito de `files_scope` e dispara em paralelo os especialistas adequados (`Steve` UX, `Dieter` UI, `Larry` DB, `Bob #1/#2/#3` Backend, `Dan #1/#2` Frontend) — cada um com contexto limpo focado na sua task + subtasks.
-   - **Devs nunca editam `tasks.md` diretamente** (evita conflitos em paralelo): devolvem um handoff em linguagem humana + `git diff --stat` resumido, e **Linus/Grace** marcam `[x]` nas **subtasks** e na **task** em `tasks.md` em tempo real (e sincronizam Jira/Trello nos checkpoints maiores).
-   - **🛑 Trava de Segurança DB (`gates.db_migration = true`):** Pausa se `Larry` sinalizar `critical_schema_change: true`.
-   - **Canal `Dan ↔ Steve/Dieter`:** Se **Dan** reportar `DESIGN_FEEDBACK_REQUEST`, **Linus** aciona **Steve/Dieter** para atualizar `design.md` antes de concluir a tela.
-   - **Gate `task`:** Se `gate_mode == "task"`, pausa após cada task concluída mostrando **diff transparente** e links clicáveis para `requirements.md`, `design.md` e `tasks.md`. Se `gate_mode == "autopilot"`, segue direto até a verificação final.
-   - **Verificação em Sequência (`James` CI → `Margaret` QA):** Primeiro **James (CI)** executa lint, typecheck, build, testes e Jenkins local. Só após `🟢 PASS` do CI, **Margaret (QA)** valida os critérios `AC-xx.y`, casos de borda e segurança. Se algum reprovar, devolve ao responsável (máx. `2` retries; na 2ª falha, **para e escala para o dono ou para o Arquiteto `Martin`**).
-6. **Fechamento da Feature/História — Guido (`sdd-reviewer`) & PR no GitHub:**
-   - Cruza as fontes obrigatórias: **`requirements.md` + `design.md` + `tasks.md` + Parecer QA (`Margaret`) + Relatório CI/Jenkins (`James`)**.
-   - **Regra absoluta:** Só abre o **🛑 GATE 3 (PR / MERGE)** se **QA (`Margaret`)** e **CI / Jenkins local (`James`)** estiverem **`🟢 PASS`**.
-   - Ao usuário aprovar no Gate (e se `ci.auto_create_pr = true`): faça o push da branch e **crie o Pull Request no GitHub** (`gh pr create` ou MCP do GitHub) com título claro, resumo em linguagem simples e critérios de aceite atendidos.
-   - Acione **Grace (`sdd-scribber`)** para marcar `tasks.md` + Jira/Trello como concluídos e anexar o link do PR.
-7. **Fechamento / Release Notes:**
-   - Gere `_sdd/specs/<id>/release-notes.md` (quando aplicável) e ofereça `sync` para atualizar `project-soul.md` e `_sdd/steering/` (incluindo os módulos tocados).
+1. **Fase 0 — Descoberta Especializada (quando `_sdd/steering/` ainda não existir):**
+   - **Alan (`sdd-escavador`):** gera `project-soul.md` + `_sdd/steering/{product,tech,structure}.md`.
+   - **James (`sdd-ci`):** investiga a esteira real de CI do repo (`.github/workflows`, `Jenkinsfile`, `pom.xml`, `package.json`, etc.) e registra os comandos reais em `_sdd/steering/tech.md`.
+   - **Margaret (`sdd-qa`):** investiga a suíte e padrões de testes existentes (`tests/`, `src/test/`, Jest/Vitest/JUnit/Playwright/etc.) e registra em `_sdd/steering/tech.md`.
+2. **Fase 1 — SÓ `requirements.md` (`Martin` — `sdd-arquiteto`):**
+   - Alinha decisões abertas (`[1] a/b/c`, máx. 3 por rodada) e escreve **apenas** `_sdd/specs/<id>/requirements.md` (`RF`, `RN`, `- [ ] AC-xx.y` em EARS).
+   - **Trava obrigatória:** rode `npx sdd-squad validate --phase requirements`. Só abra o gate se passar sem erros.
+   - **🛑 GATE 1 OBRIGATÓRIO (`requirements.md`):** aguarde aprovação explícita antes de ir para `design.md`.
+3. **Fase 2 — SÓ `design.md` (`Martin` — `sdd-arquiteto`):**
+   - Só inicia após Gate 1 aprovado. Escreve **apenas** `_sdd/specs/<id>/design.md` (Arquitetura, Diagrama Mermaid, Estrutura de Pastas, Contratos ligados a `REQ-xx`, Estratégia de Testes no padrão descoberto por `Margaret`, ADRs e Pré-Review).
+   - **Trava obrigatória:** rode `npx sdd-squad validate --phase design`. Só abra o gate se passar sem erros.
+   - **🛑 GATE 2 OBRIGATÓRIO (`design.md`):** aguarde aprovação explícita antes de ir para `tasks.md`.
+4. **Fase 3 — SÓ `tasks.md` (`Elon` — `sdd-planner`):**
+   - Só inicia após Gate 2 aprovado. Gera `_sdd/specs/<id>/tasks.md` (`Épico → História → Task → Subtask`, 100% com caixinhas `- [ ]`, blocos `Título`, `Objetivo`, `Implementação`, `Testes`, `Demo` e `Resumo do Plano`) + `backlog.json`.
+   - **Trava obrigatória:** rode `npx sdd-squad validate --phase tasks`. Só abra o gate se passar sem erros.
+   - **🛑 GATE 3 OBRIGATÓRIO (`tasks.md` + escolha de ritmo):** mostre o preview e pergunte em 1 linha: *"Aprovar no padrão **`task`** (pausa após cada task) ou **`autopilot`** (segue até o PR final)?"*
+5. **Grace — Scribber (`sdd-scribber`):** cadastra backlog no Jira/Trello/GitHub/Linear (checkpoints) e mantém `tasks.md` atualizado em tempo real.
+6. **Execução Paralela em Ondas — Linus (`sdd-coordinator`):**
+   - Dispara especialistas (`Steve`, `Dieter`, `Larry`, `Bob #1..N`, `Dan #1..N`) com contexto limpo + steering do módulo (`_sdd/steering/modules/<modulo>.md`).
+   - **Devs nunca editam `tasks.md` diretamente:** devolvem handoff em linguagem humana + `git diff --stat`; **Linus/Grace** marcam `[x]` em `tasks.md` em tempo real.
+   - **🛑 Trava de Segurança DB (`gates.db_migration = true`):** pausa se `Larry` sinalizar `critical_schema_change: true`.
+   - **Gate `task`:** se `gate_mode == "task"`, pausa após cada task mostrando resumo `✅ O que foi construído`, diff recolhível `<details>` e opções `APROVAR / AJUSTAR / DESFAZER`. Se `autopilot`, segue direto.
+7. **Verificação em Sequência (`James` CI → `Margaret` QA):**
+   - Primeiro **James (CI)** executa a esteira real descoberta na Fase 0 (`lint`, `typecheck`, `build`, testes, Jenkins local).
+   - Só após `🟢 PASS` do CI, **Margaret (QA)** valida `AC-xx.y` (marcando `[x]` em `requirements.md`), casos de borda e segurança no padrão de testes do projeto.
+   - Máx. `2` retries automáticos — na 2ª falha, **para e escala para o dono ou para o Arquiteto (`Martin`)**.
+8. **Fechamento — Guido (`sdd-reviewer`) & PR no GitHub:**
+   - Audita `requirements.md` + `design.md` + `tasks.md` + diff + parecer CI/QA.
+   - **🛑 GATE 4 (PR / MERGE):** só abre com CI e QA `🟢 PASS`. Aprovado, abre o PR (`gh pr create`), gera `release-notes.md`, **Grace** fecha os cards e oferece `sync`.
 
 ## Handoff Compacto e Economia de Contexto
 

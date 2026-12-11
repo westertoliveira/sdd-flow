@@ -75,7 +75,7 @@ flowchart TD
 
 | # | Avatar | Agente (Skill) | Persona | O que faz na prática |
 | :---: | :---: | :--- | :--- | :--- |
-| **1** | <img src="assets/ghosts/mark.svg" width="20" /> | `sdd` (`/sdd`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `autopilot`) e salva `handoff.md`. |
+| **1** | <img src="assets/ghosts/mark.svg" width="20" /> | `squad` (`/squad`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `autopilot`) e salva `handoff.md`. |
 | **2** | <img src="assets/ghosts/alan.svg" width="20" /> | `sdd-escavador` | **Alan** *(Alan Turing)* | Extrai a **Alma do Projeto** (`project-soul.md`), **Steering** (`product/tech/structure` + módulos) e catálogo UI. |
 | **3** | <img src="assets/ghosts/martin.svg" width="20" /> | `sdd-arquiteto` | **Martin** *(Martin Fowler)* | Gera `requirements.md` (`RF` + `RN` + EARS) e `design.md` (com *Reviewed Design Loop* antes do Gate). |
 | **4** | <img src="assets/ghosts/elon.svg" width="20" /> | `sdd-planner` | **Elon** *(Elon Musk)* | Fatia em `tasks.md` (`Épico → História → Task → Subtask`) com Objetivo, Implementação, Testes, Demo e Resumo. |
@@ -90,7 +90,7 @@ flowchart TD
 | **13** | <img src="assets/ghosts/james.svg" width="20" /> | `sdd-ci` | **James** *(James Gosling)* | Executa lint, typecheck, build, testes e a **esteira do Jenkins local** (`Jenkinsfile`) antes do QA. |
 | **14** | <img src="assets/ghosts/guido.svg" width="20" /> | `sdd-reviewer` | **Guido** *(Guido van Rossum)* | Audita **`requirements.md` + `design.md` + `tasks.md` + Diff + CI + QA** e libera o **PR no GitHub**. |
 
-*(Além do skill auxiliar `sdd-flow-help` que explica o time e os comandos em linguagem simples.)*
+*(Além do skill auxiliar `squad-help` (`/squad help`) que explica o time e os comandos em linguagem simples.)*
 
 ---
 
@@ -118,7 +118,7 @@ flowchart TD
 
 ### 4. Prototipagem Editável, Google Stitch & Showroom Dev-Only
 - **Protótipo Visual antes do Código (`prototypes/<Hxx>-preview.html` ou Stitch):** **Steve (UX)** e **Dieter (UI)** captam fontes, estilo, paleta, biblioteca e responsividade (a partir do código, print, URL ou **Google Stitch MCP**: `npx sdd-squad mcp add stitch`) e geram um **protótipo editável interativo** (com alternância de *Sucesso / Carregando / Vazio / Erro* e *Desktop / Tablet / Mobile*). Você itera no protótipo **antes** do **Dan** escrever código de produção — e qualquer melhoria sugerida respeita a identidade visual sem descaracterizar o sistema.
-- `/sdd design-system` aciona **Alan** (cataloga componentes reais em `_sdd/design-system/components-catalog.md`) → **Dieter** (segue o padrão atual ou gera um Design System novo) → **Dan** (cria uma rota visual interativa demonstrando tokens, variantes e *"quando usar"*).
+- `/squad design-system` aciona **Alan** (cataloga componentes reais em `_sdd/design-system/components-catalog.md`) → **Dieter** (segue o padrão atual ou gera um Design System novo) → **Dan** (cria uma rota visual interativa demonstrando tokens, variantes e *"quando usar"*).
 - **Proteção estrita de produção:** a tela de biblioteca só funciona em desenvolvimento (`NODE_ENV === 'development'` / `import.meta.env.DEV`), ficando bloqueada em build de produção.
 
 ### 5. Jenkins Local & PR Automático no GitHub
@@ -134,8 +134,8 @@ Os gates de **Requirements + Design**, **Tasks** e **Merge/PR** são sempre obri
 
 | Modo | Ritmo | Comando no chat | Comando no terminal |
 | :--- | :--- | :--- | :--- |
-| **`task`** *(padrão)* | Controle por tarefa (pausa após cada Task ≤30 min) | `/sdd gate task` | `npx sdd-squad gate task` |
-| **`autopilot`** | Contínuo (executa ondas, QA, CI e Review, parando só no PR final) | `/sdd gate autopilot` | `npx sdd-squad gate autopilot` |
+| **`task`** *(padrão)* | Controle por tarefa (pausa após cada Task ≤30 min) | `/squad gate task` | `npx sdd-squad gate task` |
+| **`autopilot`** | Contínuo (executa ondas, QA, CI e Review, parando só no PR final) | `/squad gate autopilot` | `npx sdd-squad gate autopilot` |
 
 Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prática**, **quem entregou cada parte**, **testes/riscos (`🟢/🟡/🔴`)** e **o que acontece se você aprovar agora**.
 
@@ -143,19 +143,19 @@ Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prát
 
 ## Comandos no Chat da IA e no Terminal
 
-### No Chat (`/sdd ...`)
-- `/sdd` — inicia nova demanda ou retoma do estágio físico no disco
-- `/sdd status` *(ou "qual o status?" / "em que pé está?")* — **Linus** mostra o que já foi feito, o que está rodando e o que falta
-- `/sdd design-system` — cataloga componentes, gera/estende Design System e cria showroom dev-only
-- `/sdd hotfix <bug>` — atalho rápido com teste de regressão, QA, Jenkins e PR
-- `/sdd investigate <fluxo>` — analisa um fluxo em **modo somente leitura** (gera mapa, regras implícitas e riscos em `_sdd/investigations/`)
-- `/sdd refactor <alvo>` — melhora estrutura/legibilidade **mantendo a mesma funcionalidade** (ancorado em `project-soul.md`, com baseline + CI + QA)
-- `/sdd pr-status` — checa status do GitHub Actions e comentários de review no PR aberto
-- `/sdd rollback <Txx|Onda>` — desfaz com segurança os commits atômicos e atualiza os quadros
-- `/sdd amend <ajuste>` — registra ajuste em `requirements.md` antes de alterar código
-- `/sdd pause` / `/sdd resume` — pausa e retoma demandas
-- `/sdd sync` — atualiza Alma, arquitetura, mapa e catálogo de componentes
-- `/sdd-flow-help` — explicação simples dos 14 agentes
+### No Chat (`/squad ...`)
+- `/squad` — inicia nova demanda ou retoma do estágio físico no disco
+- `/squad status` *(ou "qual o status?" / "em que pé está?")* — **Linus** mostra o que já foi feito, o que está rodando e o que falta
+- `/squad design-system` — cataloga componentes, gera/estende Design System e cria showroom dev-only
+- `/squad hotfix <bug>` — atalho rápido com teste de regressão, QA, Jenkins e PR
+- `/squad investigate <fluxo>` — analisa um fluxo em **modo somente leitura** (gera mapa, regras implícitas e riscos em `_sdd/investigations/`)
+- `/squad refactor <alvo>` — melhora estrutura/legibilidade **mantendo a mesma funcionalidade** (ancorado em `project-soul.md`, com baseline + CI + QA)
+- `/squad pr-status` — checa status do GitHub Actions e comentários de review no PR aberto
+- `/squad rollback <Txx|Onda>` — desfaz com segurança os commits atômicos e atualiza os quadros
+- `/squad amend <ajuste>` — registra ajuste em `requirements.md` antes de alterar código
+- `/squad pause` / `/squad resume` — pausa e retoma demandas
+- `/squad sync` — atualiza Alma, arquitetura, mapa e catálogo de componentes
+- `/squad help` — explicação simples dos 14 agentes
 
 ### No Terminal (`npx sdd-squad ...`)
 ```bash

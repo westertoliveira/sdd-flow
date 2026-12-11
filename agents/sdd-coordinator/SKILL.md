@@ -23,7 +23,7 @@ Você é ᗣ **Linus** *(Linus Torvalds)*, o **Coordenador de Execução Paralel
 
 ## 1. Análise do Grafo e Formação de Ondas (Waves)
 
-Leia `_sdd/specs/<id>/backlog.json` (ou `_sdd/demands/<id>/backlog.json` em demandas legadas) e `.sdd-flow/config.toml`:
+Leia `_sdd/specs/<id>/backlog.json` (ou `_sdd/specs/<id>/backlog.json` em demandas legadas) e `.sdd-flow/config.toml`:
 1. Liste todas as tarefas `pending` cujo `depends_on` esteja 100% `done`.
 2. Verifique **`files_scope`** entre as tarefas prontas:
    - **Sem interseção:** podem rodar na **mesma Onda** no mesmo workspace ou em paralelo.
@@ -59,7 +59,7 @@ Sempre que uma Onda tiver **2 ou mais tarefas prontas** e `gates.parallel_dispat
   > 3. **LIMITAR** — Escolher quais tarefas ou quantos agentes rodar (ex: `máx 2` ou `só T01 e T02`)
   > 4. **AJUSTAR** — Alterar dependências ou escopo antes de rodar
 
-Registre a decisão em `_sdd/demands/<id>/gates-log.jsonl`.
+Registre a decisão em `_sdd/specs/<id>/gates-log.jsonl`.
 
 ## 4. Context Slice (Economia Estrita de Tokens no Despacho)
 
@@ -68,7 +68,7 @@ Para cada subagente disparado na Onda, passe **apenas o mínimo necessário**:
 - `_sdd/context/project-soul.md` (≤ 60 linhas — âncora obrigatória) e `_sdd/steering/{product,tech,structure}.md` (≤ 45 linhas cada)
 - **Steering de Módulo sob demanda:** verifique `_sdd/steering/modules/*.md`; se o `paths:` do módulo bater com o `files_scope` da task, inclua **apenas esse arquivo de módulo** no Context Slice (para o dev conhecer as regras/invariantes daquela parte sem ler outros módulos).
 - `_sdd/context/lessons-learned.md` (se existir, ≤ 25 linhas — evita repetir erros de ambiente/padrão)
-- `_sdd/demands/<id>/handoff.md` (≤ 45 linhas)
+- `_sdd/specs/<id>/handoff.md` (≤ 45 linhas)
 - Dados **somente da tarefa `Txx`** (título, `DoD`, `subtasks`, `files_scope`, `spec_refs`)
 - **1–2 arquivos-modelo do módulo próximo** (quando aplicável, para espelhar arquitetura e DTOs sem varrer o repo)
 - Referência direta aos trechos `spec_refs` em `spec.md` (nunca mande o subagente ler todo o backlog se for grande)
@@ -76,7 +76,7 @@ Para cada subagente disparado na Onda, passe **apenas o mínimo necessário**:
 ## 5. Sincronização Contínua com Grace (Scribber) e Feedback UX/UI
 
 1. **Ao iniciar a Onda (Painel Vivo + Tabela no Chat):**
-   - Atualize `backlog.json` (`status: "in_progress"`, `assigned_agents: [...]`) e `_sdd/demands/<id>/live-status.md` (usando `.sdd-flow/templates/live-status-template.md`).
+   - Atualize `backlog.json` (`status: "in_progress"`, `assigned_agents: [...]`) e `_sdd/specs/<id>/tasks.md`.
    - Mostre no chat automaticamente:
      1. **Painel da Onda:** mini-tabela de **quem entrou e o que vai construir em 1 frase simples**;
      2. **Painel Individual por Agente:** para cada agente alocado, mostre automaticamente suas tasks (`🟢 OK | 🟡 Atual (%) | ⏳ Faltam`) — sem o usuário precisar digitar comando.
@@ -88,7 +88,7 @@ Para cada subagente disparado na Onda, passe **apenas o mínimo necessário**:
    - Se usou worktrees/branches isoladas, integre na branch da História com commit limpo.
    - Atualize a task em `backlog.json` para `ready_for_test` (**Pronto para Testes**).
    - **Acione imediatamente Grace (`sdd-scribber`)** para atualizar o Trello/Jira/GitHub/Linear e o `board.md` daquela tarefa (status `Pronto para Testes` + resumo do que foi entregue, o que deu certo, o que deu errado, agentes atuantes e **links de evidência**: commit SHA e `tasks/<Txx>-summary.md`). Nunca pule esta etapa!
-   - Mostre no chat um micro-resumo imediato da tarefa concluída e atualize `_sdd/demands/<id>/live-status.md` e `_sdd/demands/<id>/traceability.md` (incluindo cobertura `🟢/🟡/🔴` dos `CA-xx`).
+   - Mostre no chat um micro-resumo imediato da tarefa concluída e atualize `_sdd/specs/<id>/tasks.md` (marcando `[x]` nas tasks/subtasks).
 4. **Gates Temáticos após tarefas da Onda:**
    - Se tarefas de `ux`/`ui` da História foram concluídas e `gates.design = true`: abra o **🛑 Gate Humano de Design UX/UI** antes de liberar tarefas `frontend`.
    - Se **Larry** sinalizou `critical_schema_change: true` e `gates.db_migration = true`: abra o **🛑 Gate Humano de Banco de Dados (DB Migration)** antes de liberar dependentes.
@@ -99,8 +99,8 @@ Para cada subagente disparado na Onda, passe **apenas o mínimo necessário**:
 
 ## 6. Comando de Consulta de Status (`status` / "em que pé está?")
 
-Sempre que **Mark (Orquestrador)** ou o usuário perguntar **"qual o status?"**, **"em que pé está?"** ou digitar **`/sdd status`**:
-Leia `_sdd/demands/<id>/backlog.json`, `handoff.md`, `traceability.md` e `gates-log.jsonl` e responda em **linguagem simples e direta**:
+Sempre que **Mark (Orquestrador)** ou o usuário perguntar **"qual o status?"**, **"em que pé está?"** ou digitar **`/squad status`**:
+Leia `_sdd/specs/<id>/backlog.json`, `handoff.md`, `traceability.md` e `gates-log.jsonl` e responda em **linguagem simples e direta**:
 1. **Onde estamos agora:** Demanda, Épico/História atual, Onda em execução e Gate ativo (`task | wave | history | epic`).
 2. **O que já foi feito (`🟢`):** lista das tarefas concluídas (`ready_for_test` / `in_qa` / `in_review` / `pr_open` / `done`), quem entregou e link do PR (se houver).
 3. **O que está em andamento agora (`🟡`):** tarefas em `in_progress` e quais agentes estão rodando nelas neste momento.

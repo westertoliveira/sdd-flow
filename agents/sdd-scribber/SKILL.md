@@ -29,18 +29,18 @@ Em todo cadastro ou atualização no Jira, Trello, GitHub, Linear e `board.md`:
    - Registre todos os agentes/personas que estão atuando ou atuaram naquela tarefa (ex.: `Steve (UX)`, `Larry (DB)`, `Bob #1 (Backend)`, `Dan (Frontend)`, `Margaret (QA)`) em:
      - **Labels/Tags** do card (ex.: `agent:bob`, `specialty:backend`);
      - **Seção *"Time de Agentes na Task"*** na descrição/comentário do card no Jira/Trello/GitHub/Linear;
-     - **Coluna `Dono / Agentes`** em `_sdd/demands/<id>/board.md`.
+     - **Coluna `Dono / Agentes`** em `_sdd/specs/<id>/board.md`.
 
 ## Estratégia Híbrida de Sincronização
 
 Leia `references/adapters.md` e siga esta ordem de prioridade (sem nunca travar o fluxo se uma ferramenta externa estiver offline):
 
-1. **MCP conectado no harness** (Jira/Atlassian, Trello, Linear, GitHub — configuráveis com `npx sdd-flow mcp`).
+1. **MCP conectado no harness** (Jira/Atlassian, Trello, Linear, GitHub — configuráveis com `npx sdd-squad mcp`).
 2. **CLI local autenticado** (`gh`, `acli`, `jira`).
 3. **API REST via variáveis de ambiente** (somente se já configuradas pelo usuário; nunca peça para colar tokens em arquivos commitados).
 4. **Board local + Exports (sempre obrigatório):**
-   - Atualize `_sdd/demands/<id>/board.md` usando `.sdd-flow/templates/board-template.md`.
-   - Gere/atualize `_sdd/demands/<id>/exports/jira.csv` e `_sdd/demands/<id>/exports/trello.json` para importação em 1 clique caso o usuário esteja sem integração ativa.
+   - Atualize `_sdd/specs/<id>/board.md` usando `.sdd-flow/templates/board-template.md`.
+   - Gere/atualize `_sdd/specs/<id>/exports/jira.csv` e `_sdd/specs/<id>/exports/trello.json` para importação em 1 clique caso o usuário esteja sem integração ativa.
 
 ## Momentos em que você é acionada (`tasks.md` em tempo real; Jira/Trello por checkpoints)
 

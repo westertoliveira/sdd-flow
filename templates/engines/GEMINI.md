@@ -5,13 +5,13 @@
 
 ## Como usar
 
-- `/sdd` — iniciar ou retomar o fluxo de desenvolvimento guiado por specs
-- `/sdd gate task | autopilot` — ajustar o ritmo dos gates humanos a qualquer momento
-- `/sdd sync` — sincronizar mapa do projeto após entregas
-- `/sdd-flow-help` — listar e explicar os 14 agentes e personas
+- `/squad` — iniciar ou retomar o fluxo de desenvolvimento guiado por specs
+- `/squad gate task | autopilot` — ajustar o ritmo dos gates humanos a qualquer momento
+- `/squad sync` — sincronizar mapa do projeto após entregas
+- `/squad help` — listar e explicar os 14 agentes e personas
 
 ## Comportamento ao ativar
 
-Ao receber `/sdd` ou `sdd-squad`, leia `.agents/skills/sdd/SKILL.md` na íntegra e siga todas as etapas e gates humanos.
+Ao receber `/squad` ou `sdd-squad`, leia `.agents/skills/squad/SKILL.md` na íntegra e siga todas as etapas e gates humanos.
 
 {{SDD_FLOW_POLICY}}

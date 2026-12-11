@@ -1,6 +1,6 @@
 <!-- sdd-squad -->
 # sdd-squad Rules (Amazon Q Developer)
 
-Ao iniciar uma demanda com `sdd-squad`, leia `.agents/skills/sdd/SKILL.md` e conduza o fluxo multiagente respeitando os gates humanos.
+Ao iniciar uma demanda com `sdd-squad`, leia `.agents/skills/squad/SKILL.md` e conduza o fluxo multiagente respeitando os gates humanos.
 
 {{SDD_FLOW_POLICY}}

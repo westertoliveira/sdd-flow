@@ -16,7 +16,7 @@ Trava automática de segurança: **🛑 DB Migration (`db_migration = true`)** p
 
 ## Como alterar o ritmo em tempo real
 
-1. No chat: `/sdd gate task` ou `/sdd gate autopilot` (ou `task-autopilot`)
+1. No chat: `/squad gate task` ou `/squad gate autopilot` (ou `task-autopilot`)
 2. Durante qualquer menu de gate: digitando `gate task` ou `gate autopilot`
 3. Pelo terminal: `npx sdd-squad gate task` ou `npx sdd-squad gate autopilot`
 
@@ -43,7 +43,7 @@ Todo gate humano **deve** apresentar um resumo claro, sem jargão de processo:
 > Este plano/entrega está bom ou quer ajustar alguma coisa?
 > 1. **APROVAR** — aprovar e seguir para a próxima etapa
 > 2. **AJUSTAR** — solicitar alteração pontual antes de avançar
-> 3. **DESFAZER** — reverter com segurança os arquivos/commit desta task (`/sdd rollback <Txx>`)
+> 3. **DESFAZER** — reverter com segurança os arquivos/commit desta task (`/squad rollback <Txx>`)
 > 4. **MUDAR GATE** — digite `gate task` ou `gate autopilot`
 >
-> *(Snapshot salvo em `handoff.md`. Para economizar contexto, rode `/compact` ou `/clear` + `/sdd` agora.)*
+> *(Snapshot salvo em `handoff.md`. Para economizar contexto, rode `/compact` ou `/clear` + `/squad` agora.)*

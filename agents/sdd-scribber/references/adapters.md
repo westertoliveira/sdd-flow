@@ -36,4 +36,4 @@
 
 - Antes de criar qualquer item externo, verifique se `external_id` já existe em `backlog.json`. Se existir, **atualize** em vez de duplicar.
 - Nunca grave tokens ou senhas em `_sdd/` ou `.sdd-flow/config.toml`.
-- Se o usuário quiser conectar um MCP rapidamente, sugira executar `npx sdd-flow mcp add jira` ou `npx sdd-flow mcp add trello`.
+- Se o usuário quiser conectar um MCP rapidamente, sugira executar `npx sdd-squad mcp add jira` ou `npx sdd-squad mcp add trello`.

@@ -2,7 +2,7 @@
 
 > **Regra anti-verborragia:** Nunca faça discurso de boas-vindas, não explique o processo interno dos 14 agentes e não pergunte *"deseja usar o mapa atual ou rodar sync?"*. Vá direto ao ponto.
 
-1. **Se o usuário ainda NÃO informou a demanda (digitou apenas `/sdd`):**
+1. **Se o usuário ainda NÃO informou a demanda (digitou apenas `/squad`):**
    - Responda em **1 única linha**:
      > `ᗣ **Mark:** Qual demanda, problema, bug ou melhoria vamos construir? (Gate atual: \`<gate_mode>\`)`
 2. **Assim que a demanda (ou arquivo de requisitos) for informada:**

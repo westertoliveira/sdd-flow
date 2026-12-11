@@ -29,7 +29,7 @@ Você está atuando como **[Avatar] [Persona] ([Papel])** no fluxo sdd-squad.
 2. Leia o guia de comunicação clara em: `.sdd-flow/templates/communication-guide.md`
 3. Context Slice mínimo para esta execução (leia apenas estes arquivos/trechos):
    - Alma do projeto: `_sdd/context/project-soul.md`
-   - Handoff atual: `_sdd/demands/<id>/handoff.md` (se existir)
+   - Handoff atual: `_sdd/specs/<id>/handoff.md` (se existir)
    - Tarefa / artefatos específicos desta etapa: [listar apenas os caminhos/trechos necessários]
 4. Escopo exato desta chamada:
    - [Ex: Escavar projeto | Gerar Spec | Implementar T01 dentro de files_scope]
@@ -42,7 +42,7 @@ Você está atuando como **[Avatar] [Persona] ([Papel])** no fluxo sdd-squad.
 
 | Avatar | Persona | Gênero | Papel | `Role` sugerido | Caminho do Skill |
 | :---: | :--- | :---: | :--- | :--- | :--- |
-| `ᗣ` | **Mark** | Masc. (`o`) | Orquestrador Central | *(sessão principal)* | `sdd/SKILL.md` |
+| `ᗣ` | **Mark** | Masc. (`o`) | Orquestrador Central | *(sessão principal)* | `squad/SKILL.md` |
 | `ᗣ` | **Alan** | Masc. (`o`) | Escavador de Contexto & Steering | `SDD Alan (Escavador)` | `sdd-escavador/SKILL.md` |
 | `ᗣ` | **Martin** | Masc. (`o`) | Arquiteto (`requirements` + `design`) | `SDD Martin (Arquiteto)` | `sdd-arquiteto/SKILL.md` |
 | `ᗣ` | **Elon** | Masc. (`o`) | Planner (`tasks` + `subtasks`) | `SDD Elon (Planner)` | `sdd-planner/SKILL.md` |
