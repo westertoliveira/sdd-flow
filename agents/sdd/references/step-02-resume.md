@@ -2,7 +2,7 @@
 
 Nunca confie apenas em memória de conversa. Inspecione a pasta `_sdd/demands/<active_demand>/` no disco:
 
-| Condição física no disco | Estágio real | Próxima ação de Mark (Orquestradora) |
+| Condição física no disco | Estágio real | Próxima ação de Mark (Orquestrador) |
 | :--- | :--- | :--- |
 | Sem `_sdd/context/project-profile.json` ou `project-soul.md` | Sem contexto | Rodar **Alan (`sdd-escavador`)** |
 | Sem `spec.md` | Início | Rodar **Martin (`sdd-arquiteto`)** |

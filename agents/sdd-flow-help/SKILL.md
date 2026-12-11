@@ -15,7 +15,7 @@ Apresente ao usuário, em **linguagem simples e direta**, o mapa do time de **14
 
 ### O Time do `sdd-flow` (14 Agentes)
 
-1. **Mark — Orquestradora (`/sdd-flow`)** — Maestrina do fluxo: aciona cada especialista na ordem certa, guarda o progresso e conduz os gates humanos.
+1. `ᗣ` **Mark — Orquestrador (`/sdd`)** — Maestro do fluxo: aciona cada especialista na ordem certa, guarda o progresso e conduz os gates humanos.
 2. **Alan — Escavador** — Lê o projeto e gera a **Alma do Projeto** (`project-soul.md`), além da stack, padrões, testes e CI.
 3. **Martin — Arquiteto** — Transforma sua ideia em uma Spec clara (usando entrevista `grill-me` quando necessário). *(Gate humano obrigatório)*
 4. **Elon — Planner** — Fatia a Spec em **Épicos → Histórias → Tarefas (≤ 30 min)** já incluindo **UX e UI no plano**, com dependências e escopo de arquivos. *(Gate humano obrigatório)*

@@ -1,5 +1,6 @@
 interface:
   display_name: "SDD Reviewer Senior"
   short_description: "Revisa Spec, código, parecer do QA e esteira de CI para aprovar ou reprovar branches, PRs e merges."
+  icon_small: "./assets/icon.svg"
 policy:
   allow_implicit_invocation: false

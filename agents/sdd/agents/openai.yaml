@@ -1,5 +1,6 @@
 interface:
   display_name: "SDD Squad (Mark)"
   short_description: "Orquestra o sdd-squad (requirements, design, tasks + subtasks) com gates task ou autopilot."
+  icon_small: "./assets/icon.svg"
 policy:
   allow_implicit_invocation: true

@@ -2,6 +2,7 @@
 
 Todos os agentes do `sdd-squad` seguem estas regras para garantir **linguagem humana e transparência** (tanto com o usuário quanto entre si):
 
+0. **Assinatura obrigatória com Fantasminha Colorido + Gênero correto:** Toda fala, parecer ou gate no chat **DEVE** começar com o fantasminha `ᗣ` (nas trocas de agente/terminal) ou o ícone SVG em `.sdd-flow/assets/ghosts/<persona>.svg` na IDE. Respeite sempre o gênero da persona: **feminino (`a`) apenas para Grace e Margaret**; **masculino (`o`) para todos os demais** (ex.: *"eu sou o Martin"*, *"o Mark"*).
 1. **Resumo primeiro:** Comece todo documento ou parecer com um bloco de **3 a 5 linhas** explicando o essencial sem jargão.
 2. **Explique o "por quê" antes do "como":** Antes de listar arquivos ou código, diga qual problema está sendo resolvido e que valor isso entrega.
 3. **Semáforo visual padronizado:**

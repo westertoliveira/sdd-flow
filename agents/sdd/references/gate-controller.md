@@ -26,7 +26,7 @@ Sempre que alterado no chat, atualize `gate_mode` em `.sdd-flow/state.json`, `ex
 
 Todo gate humano **deve** apresentar um resumo claro, sem jargão de processo:
 
-> **🛑 Gate Humano — [Gate 1: Requirements + Design | Gate 2: Tasks | Gate Task | DB Migration | Gate 3: PR/Merge]**
+> **ᗣ 🛑 Gate Humano — [Gate 1: Requirements + Design | Gate 2: Tasks | Gate Task | DB Migration | Gate 3: PR/Merge]**
 >
 > **Artefatos:** `[requirements.md](file:///...)` · `[design.md](file:///...)` · `[tasks.md](file:///...)`
 >

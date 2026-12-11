@@ -73,22 +73,22 @@ flowchart TD
 
 ## O Time de 14 Agentes (Personas & Papéis)
 
-| # | Agente (Skill) | Persona | O que faz na prática |
-| :---: | :--- | :--- | :--- |
-| **1** | `sdd` (`/sdd`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `autopilot`) e salva `handoff.md`. |
-| **2** | `sdd-escavador` | **Alan** *(Alan Turing)* | Extrai a **Alma do Projeto** (`project-soul.md`), `architecture.md`, libs e catálogo de componentes (`components-catalog.md`). |
-| **3** | `sdd-arquiteto` | **Martin** *(Martin Fowler)* | Gera `requirements.md` (EARS + `grill-me`) e `design.md` (com *Reviewed Design Loop* antes do Gate). |
-| **4** | `sdd-planner` | **Elon** *(Elon Musk)* | Fatia em `tasks.md` (≤ 30 min) + **`subtasks`** (`STxx.y`), ligando cada task aos `REQ-xx`/`AC-xx.y` e `files_scope`. |
-| **5** | `sdd-scribber` | **Grace** *(Grace Hopper)* | Sincroniza **após cada task** no Jira, Trello (checklists/subtasks), GitHub, Linear e `tasks.md` / `board.md`. |
-| **6** | `sdd-coordinator` | **Linus** *(Linus Torvalds)* | Agrupa tarefas sem conflito em Ondas (1 task limpa por vez), dispara devs em paralelo e responde `status`. |
-| **7** | `sdd-ux-design` | **Steve** *(Steve Jobs)* | Desenha fluxos, estados (carregando, vazio, erro, sucesso) e interações analisando libs e componentes reais. |
-| **8** | `sdd-ui-design` | **Dieter** *(Dieter Rams)* | Cria/estende o Design System (ou gera do zero) usando `impeccable`/`frontend-design` e especifica Showroom dev-only. |
-| **9** | `sdd-db-specialist` | **Larry** *(Larry Ellison)* | Modela schemas, migrations reversíveis, índices e queries seguras (aciona trava quando há mudança destrutiva). |
-| **10** | `sdd-dev-senior-backend` | **Bob** *(Uncle Bob)* | Implementa APIs e regras espelhando o módulo vizinho (Camadas/Hexagonal, DTO/`record`) em paralelo (`Bob #1..N`). |
-| **11** | `sdd-dev-senior-frontend` | **Dan** *(Dan Abramov)* | Implementa telas reutilizando componentes do catálogo e comunicando lacunas direto a **Steve** e **Dieter**. |
-| **12** | `sdd-qa` | **Margaret** *(Margaret Hamilton)* | Testa a entrega integrada contra cada `AC-xx.y`, casos de borda, segurança e emite parecer formal. |
-| **13** | `sdd-ci` | **James** *(James Gosling)* | Executa lint, typecheck, build, testes e a **esteira do Jenkins local** (`Jenkinsfile`) antes do PR. |
-| **14** | `sdd-reviewer` | **Guido** *(Guido van Rossum)* | Audita **`requirements.md` + `design.md` + `tasks.md` + Código + QA + Jenkins** e libera o **PR no GitHub**. |
+| # | Avatar | Agente (Skill) | Persona | O que faz na prática |
+| :---: | :---: | :--- | :--- | :--- |
+| **1** | <img src="assets/ghosts/mark.svg" width="20" /> | `sdd` (`/sdd`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `autopilot`) e salva `handoff.md`. |
+| **2** | <img src="assets/ghosts/alan.svg" width="20" /> | `sdd-escavador` | **Alan** *(Alan Turing)* | Extrai a **Alma do Projeto** (`project-soul.md`), **Steering** (`product/tech/structure` + módulos) e catálogo UI. |
+| **3** | <img src="assets/ghosts/martin.svg" width="20" /> | `sdd-arquiteto` | **Martin** *(Martin Fowler)* | Gera `requirements.md` (`RF` + `RN` + EARS) e `design.md` (com *Reviewed Design Loop* antes do Gate). |
+| **4** | <img src="assets/ghosts/elon.svg" width="20" /> | `sdd-planner` | **Elon** *(Elon Musk)* | Fatia em `tasks.md` (`Épico → História → Task → Subtask`) com Objetivo, Implementação, Testes, Demo e Resumo. |
+| **5** | <img src="assets/ghosts/grace.svg" width="20" /> | `sdd-scribber` | **Grace** *(Grace Hopper)* | Atualiza `tasks.md` em tempo real e sincroniza Jira/Trello/GitHub/Linear nos checkpoints maiores. |
+| **6** | <img src="assets/ghosts/linus.svg" width="20" /> | `sdd-coordinator` | **Linus** *(Linus Torvalds)* | Agrupa tarefas sem conflito em Ondas (carregando steering do módulo), dispara devs em paralelo e responde `status`. |
+| **7** | <img src="assets/ghosts/steve.svg" width="20" /> | `sdd-ux-design` | **Steve** *(Steve Jobs)* | Desenha fluxos, estados (carregando, vazio, erro, sucesso) e interações analisando libs e componentes reais. |
+| **8** | <img src="assets/ghosts/dieter.svg" width="20" /> | `sdd-ui-design` | **Dieter** *(Dieter Rams)* | Cria/estende o Design System (ou gera do zero) usando `impeccable`/`frontend-design` e especifica Showroom dev-only. |
+| **9** | <img src="assets/ghosts/larry.svg" width="20" /> | `sdd-db-specialist` | **Larry** *(Larry Ellison)* | Modela schemas, migrations reversíveis, índices e queries seguras (aciona trava quando há mudança destrutiva). |
+| **10** | <img src="assets/ghosts/bob.svg" width="20" /> | `sdd-dev-senior-backend` | **Bob** *(Uncle Bob)* | Implementa APIs e regras espelhando o módulo vizinho (Camadas/Hexagonal, DTO/`record`) em paralelo (`Bob #1..N`). |
+| **11** | <img src="assets/ghosts/dan.svg" width="20" /> | `sdd-dev-senior-frontend` | **Dan** *(Dan Abramov)* | Implementa telas reutilizando componentes do catálogo e comunicando lacunas direto a **Steve** e **Dieter**. |
+| **12** | <img src="assets/ghosts/margaret.svg" width="20" /> | `sdd-qa` | **Margaret** *(Margaret Hamilton)* | Testa a entrega integrada contra cada `AC-xx.y`, casos de borda, segurança e emite parecer formal. |
+| **13** | <img src="assets/ghosts/james.svg" width="20" /> | `sdd-ci` | **James** *(James Gosling)* | Executa lint, typecheck, build, testes e a **esteira do Jenkins local** (`Jenkinsfile`) antes do QA. |
+| **14** | <img src="assets/ghosts/guido.svg" width="20" /> | `sdd-reviewer` | **Guido** *(Guido van Rossum)* | Audita **`requirements.md` + `design.md` + `tasks.md` + Diff + CI + QA** e libera o **PR no GitHub**. |
 
 *(Além do skill auxiliar `sdd-flow-help` que explica o time e os comandos em linguagem simples.)*
 
