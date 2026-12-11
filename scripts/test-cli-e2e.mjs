@@ -64,23 +64,23 @@ try {
   check(/^disable-model-invocation:\s*true$/m.test(plannerSkill), 'flag disable-model-invocation preservada após instalação');
   check(/allow_implicit_invocation:\s*false/m.test(plannerYaml), 'flag allow_implicit_invocation preservada após instalação');
 
-  // 3. gate task (padrão) / piloto-automatico (e aliases)
+  // 3. gate task (padrão) / autopilot (e aliases)
   runCli(tmpProject, ['gate', 'task']);
   let state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
   let cfg = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
   check(state.gate_mode === 'task' && /execution_level = "task"/.test(cfg), 'gate task atualizou state.json e config.toml');
 
+  runCli(tmpProject, ['gate', 'autopilot']);
+  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
+  check(state.gate_mode === 'autopilot', 'gate autopilot atualizado com sucesso');
+
   runCli(tmpProject, ['gate', 'piloto-automatico']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'piloto-automatico', 'gate piloto-automatico atualizado com sucesso');
-
-  runCli(tmpProject, ['gate', 'auto']);
-  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'piloto-automatico', 'alias "auto" normalizado para "piloto-automatico"');
+  check(state.gate_mode === 'autopilot', 'alias "piloto-automatico" normalizado para "autopilot"');
 
   runCli(tmpProject, ['gate', 'epic']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'piloto-automatico', 'alias legado "epic" normalizado para "piloto-automatico"');
+  check(state.gate_mode === 'autopilot', 'alias legado "epic" normalizado para "autopilot"');
 
   check(existsSync(join(tmpProject, '.sdd-flow', 'templates', 'requirements-template.md')), 'requirements-template.md instalado');
   check(existsSync(join(tmpProject, '.sdd-flow', 'templates', 'design-template.md')), 'design-template.md instalado');
@@ -88,7 +88,7 @@ try {
 
   // 4. status, validate e doctor
   const statusOut = runCli(tmpProject, ['status']);
-  check(statusOut.includes('Gate ativo:') && statusOut.includes('piloto-automatico'), 'status exibiu gate ativo atualizado');
+  check(statusOut.includes('Gate ativo:') && statusOut.includes('autopilot'), 'status exibiu gate ativo atualizado');
   const archStatusOut = runCli(tmpProject, ['arquiteto', 'status']);
   check(archStatusOut.includes('sdd-squad: Status do Projeto'), 'sdd-squad <agente> status roteou para report do agente');
   const validateOut = runCli(tmpProject, ['validate']);
@@ -186,7 +186,7 @@ try {
   const migratedState = JSON.parse(readFileSync(statePath, 'utf8'));
   const specDir = join(tmpV1, '_sdd', 'specs', 'D001-login');
   const backups = readdirSync(join(tmpV1, '.sdd-flow', 'backups'));
-  check(migratedState.gate_mode === 'piloto-automatico', 'migração v1→v2 normalizou gate_mode "history" para "piloto-automatico"');
+  check(migratedState.gate_mode === 'autopilot', 'migração v1→v2 normalizou gate_mode "history" para "autopilot"');
   check(backups.some((b) => b.startsWith('v1-')), 'migração v1→v2 criou backup em .sdd-flow/backups/');
   check(existsSync(join(specDir, 'requirements.md')) && existsSync(join(specDir, 'design.md')), 'migração v1→v2 gerou requirements.md e design.md');
   check(readFileSync(join(specDir, 'tasks.md'), 'utf8').includes('ST01.1'), 'migração v1→v2 gerou tasks.md preservando subtasks');

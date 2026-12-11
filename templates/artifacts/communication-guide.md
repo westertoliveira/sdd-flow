@@ -13,3 +13,4 @@ Todos os agentes do `sdd-squad` seguem estas regras para garantir **linguagem hu
 6. **Diff transparente de código:** Nos Gates e na linha `Entrega:` de `tasks.md`, mostre os arquivos alterados (`git diff --stat` com `+linhas / -linhas`), link clicável e **1 frase simples** explicando o que mudou em cada arquivo.
 7. **Traduza termos técnicos sempre:** Nunca solte palavras como *migration*, *endpoint*, *payload*, *hook*, *pipeline*, *branch* ou *PR* sem explicar em 1 frase simples o que isso faz na prática.
 8. **Nos Gates Humanos, fale como para alguém de produto/júnior:** Explique **o que mudou na prática**, **quem fez o quê**, **se passou no CI (`James`) e QA (`Margaret`)**, e **o que acontece se aprovar agora**.
+9. **Idioma dos documentos (`doc_language`):** Leia `doc_language` em `.sdd-flow/state.json` (`pt-br`, `en` ou `es`) e gere todos os cabeçalhos, critérios e descrições de `requirements.md`, `design.md` e `tasks.md` nesse idioma.

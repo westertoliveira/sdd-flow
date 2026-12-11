@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: Orquestrador central do sdd-squad (Mark). Coordena os 14 agentes especializados (Alan, Martin, Elon, Grace, Linus, Steve, Dieter, Larry, Bob, Dan, Margaret, James e Guido) no fluxo requirements → design → tasks com execução paralela, subtasks e gates (task | piloto-automatico). Use quando o usuário digitar "/sdd", "/sdd-squad" ou "/sdd-flow".
+description: Orquestrador central do sdd-squad (Mark). Coordena os 14 agentes especializados (Alan, Martin, Elon, Grace, Linus, Steve, Dieter, Larry, Bob, Dan, Margaret, James e Guido) no fluxo requirements → design → tasks com execução paralela, subtasks e gates (task | autopilot). Use quando o usuário digitar "/sdd", "/sdd-squad" ou "/sdd-flow".
 license: MIT
 compatibility: Claude Code, Antigravity, Codex, OpenCode, Gemini CLI, Cursor e demais harnesses compatíveis com Agent Skills.
 metadata:
@@ -22,10 +22,10 @@ Você é **Mark** *(Mark Zuckerberg)*, a **Orquestradora Central do `sdd-squad`*
 
 Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando de controle:
 
-1. **`gate task` | `gate piloto-automatico` (ou `auto`)**
+1. **`gate task` | `gate autopilot` (ou `auto`)**
    - Leia e siga `references/gate-controller.md`.
    - Atualize `.sdd-flow/state.json` (`gate_mode`) e `.sdd-flow/config.toml` (`execution_level`).
-   - Confirme em 2 linhas o novo ritmo (`task` = pausa após cada task; `piloto-automatico` = contínuo até PR final) e continue exatamente de onde estava.
+   - Confirme em 2 linhas o novo ritmo (`task` = pausa após cada task; `autopilot` = contínuo até PR final) e continue exatamente de onde estava.
 2. **`pause`**
    - Salve o estado atual, atualize `_sdd/demands/<id>/handoff.md`, mova `active_demand` para `paused_demands` em `.sdd-flow/state.json` e libere para iniciar outra demanda.
 3. **`resume [id]`**
@@ -53,6 +53,8 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
    - **Objetivo:** melhorar estrutura, legibilidade ou modularidade **mantendo exatamente a mesma funcionalidade**.
    - **Baseline obrigatório:** rode **James (CI)** antes de mexer para garantir testes verdes (se não houver cobertura no alvo, peça teste de caracterização primeiro).
    - **Martin (`sdd-arquiteto`)** gera `design.md` + `tasks.md` definindo as **invariantes que não podem quebrar** → **🛑 Gate 1** → **Bob/Dan** aplicam o refactor → **James (CI)** → **Margaret (QA de regressão)** → **Guido (Reviewer com diff transparente)** → **🛑 Gate PR/Merge**.
+13. **`pr-status`** *(acompanhamento pós-PR)*
+   - Execute `gh pr view` e `gh pr checks` na branch atual, liste checks pendentes/falhos e comentários de review, e ofereça corrigir apontamentos até o PR ficar verde para merge.
 
 ## Ao ser ativada (fluxo padrão)
 
@@ -77,7 +79,7 @@ Sequência do pipeline:
 3. **Elon — Planner (`sdd-planner`)** — Fatia `requirements.md` + `design.md` aprovados em **funcionalidades verticais únicas e testáveis** (1 Task = 1 funcionalidade completa, com **subtasks `STxx.y`** como checklist interno), já incluindo tarefas explícitas de **`ux`** e **`ui`** quando aplicável, `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `_sdd/specs/<id>/tasks.md` e `backlog.json`.
    - **🛑 GATE 2 OBRIGATÓRIO (`tasks.md`):** Nunca inicie implementação sem aprovação explícita do usuário.
    - **Escolha rápida de ritmo (apenas 2 modos):** Logo após aprovar `tasks.md`, pergunte em 2 linhas:
-     *"Deseja manter o padrão **`task`** (pausa a cada tarefa) ou rodar em **`piloto-automatico`** (executa tudo até o Gate final de PR)?"*
+     *"Deseja manter o padrão **`task`** (pausa a cada tarefa) ou rodar em **`autopilot`** (executa tudo até o Gate final de PR)?"*
      (Atualize `gate_mode` / `execution_level` em `.sdd-flow/config.toml` e `.sdd-flow/state.json`.)
 4. **Grace — Scribber (`sdd-scribber`)** — Cadastra todo o backlog (Épicos, Histórias, **Tasks** e **Subtasks** em checklists/subtasks nativas) no Jira/Trello/GitHub/Linear e mantém `_sdd/specs/<id>/tasks.md` e `board.md` sincronizados.
 5. **Execução Paralela em Ondas (estilo Ralph — 1 task limpa por vez) — Linus (`sdd-coordinator`):**
@@ -85,7 +87,7 @@ Sequência do pipeline:
    - **Devs nunca editam `tasks.md` diretamente** (evita conflitos em paralelo): devolvem um handoff em linguagem humana + `git diff --stat` resumido, e **Linus/Grace** marcam `[x]` nas **subtasks** e na **task** em `tasks.md` em tempo real (e sincronizam Jira/Trello nos checkpoints maiores).
    - **🛑 Trava de Segurança DB (`gates.db_migration = true`):** Pausa se `Larry` sinalizar `critical_schema_change: true`.
    - **Canal `Dan ↔ Steve/Dieter`:** Se **Dan** reportar `DESIGN_FEEDBACK_REQUEST`, **Linus** aciona **Steve/Dieter** para atualizar `design.md` antes de concluir a tela.
-   - **Gate `task`:** Se `gate_mode == "task"`, pausa após cada task concluída mostrando **diff transparente** e links clicáveis para `requirements.md`, `design.md` e `tasks.md`. Se `gate_mode == "piloto-automatico"`, segue direto até a verificação final.
+   - **Gate `task`:** Se `gate_mode == "task"`, pausa após cada task concluída mostrando **diff transparente** e links clicáveis para `requirements.md`, `design.md` e `tasks.md`. Se `gate_mode == "autopilot"`, segue direto até a verificação final.
    - **Verificação em Sequência (`James` CI → `Margaret` QA):** Primeiro **James (CI)** executa lint, typecheck, build, testes e Jenkins local. Só após `🟢 PASS` do CI, **Margaret (QA)** valida os critérios `AC-xx.y`, casos de borda e segurança. Se algum reprovar, devolve ao responsável (máx. `2` retries; na 2ª falha, **para e escala para o dono ou para o Arquiteto `Martin`**).
 6. **Fechamento da Feature/História — Guido (`sdd-reviewer`) & PR no GitHub:**
    - Cruza as fontes obrigatórias: **`requirements.md` + `design.md` + `tasks.md` + Parecer QA (`Margaret`) + Relatório CI/Jenkins (`James`)**.

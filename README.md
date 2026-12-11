@@ -42,7 +42,7 @@ flowchart TD
     A --> MA["3. Martin (requirements.md + design.md + Review Loop)"]
     MA --> G1{"🛑 Gate 1: Requirements + Design"}
     G1 --> E["4. Elon (tasks.md + subtasks + backlog.json)"]
-    E --> G2{"🛑 Gate 2: Tasks + Ritmo (task | piloto-automatico)"}
+    E --> G2{"🛑 Gate 2: Tasks + Ritmo (task | autopilot)"}
     G2 --> GR["5. Grace (Trello/Jira/GH/Linear + tasks.md)"]
     GR --> L["6. Linus (Ondas Paralelas — 1 task limpa por vez)"]
 
@@ -59,7 +59,7 @@ flowchart TD
     Onda -->|"após CADA task"| GR2["Grace atualiza tasks.md em tempo real<br/>(Jira/Trello nos checkpoints)"]
     GR2 -->|"se gate=task"| GT{"🛑 GATE TASK<br/>Diff transparente + links"}
     GT -->|Próxima Task| L
-    GR2 -->|"piloto-automatico / fim"| CI["12. James (CI / Jenkins local)<br/>Lint + typecheck + build + testes"]
+    GR2 -->|"autopilot / fim"| CI["12. James (CI / Jenkins local)<br/>Lint + typecheck + build + testes"]
     GT -->|Fim das tasks| CI
     CI -->|"🟢 PASS"| QA["13. Margaret (QA)<br/>Valida AC-xx.y + borda + segurança"]
     CI -->|"🔴 Reprovado (2x → Dono/Martin)"| L
@@ -75,7 +75,7 @@ flowchart TD
 
 | # | Agente (Skill) | Persona | O que faz na prática |
 | :---: | :--- | :--- | :--- |
-| **1** | `sdd` (`/sdd`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `piloto-automatico`) e salva `handoff.md`. |
+| **1** | `sdd` (`/sdd`) | **Mark** *(Mark Zuckerberg)* | Orquestrador central: conduz gates descritivos em linguagem fácil (`task` \| `autopilot`) e salva `handoff.md`. |
 | **2** | `sdd-escavador` | **Alan** *(Alan Turing)* | Extrai a **Alma do Projeto** (`project-soul.md`), `architecture.md`, libs e catálogo de componentes (`components-catalog.md`). |
 | **3** | `sdd-arquiteto` | **Martin** *(Martin Fowler)* | Gera `requirements.md` (EARS + `grill-me`) e `design.md` (com *Reviewed Design Loop* antes do Gate). |
 | **4** | `sdd-planner` | **Elon** *(Elon Musk)* | Fatia em `tasks.md` (≤ 30 min) + **`subtasks`** (`STxx.y`), ligando cada task aos `REQ-xx`/`AC-xx.y` e `files_scope`. |
@@ -130,12 +130,12 @@ flowchart TD
 
 ## Gates Humanos & Controle de Ritmo
 
-Os gates de **Requirements + Design**, **Tasks** e **Merge/PR** são sempre obrigatórios (além da trava de segurança de **DB Migration** quando aplicável). Logo após aprovar `tasks.md`, **Mark** pergunta se você quer manter o padrão (**`task`**) ou rodar em **`piloto-automatico`**:
+Os gates de **Requirements + Design**, **Tasks** e **Merge/PR** são sempre obrigatórios (além da trava de segurança de **DB Migration** quando aplicável). Logo após aprovar `tasks.md`, **Mark** pergunta se você quer manter o padrão (**`task`**) ou rodar em **`autopilot`**:
 
 | Modo | Ritmo | Comando no chat | Comando no terminal |
 | :--- | :--- | :--- | :--- |
 | **`task`** *(padrão)* | Controle por tarefa (pausa após cada Task ≤30 min) | `/sdd gate task` | `npx sdd-squad gate task` |
-| **`piloto-automatico`** | Contínuo (executa ondas, QA, CI e Review, parando só no PR final) | `/sdd gate piloto-automatico` | `npx sdd-squad gate piloto-automatico` |
+| **`autopilot`** | Contínuo (executa ondas, QA, CI e Review, parando só no PR final) | `/sdd gate autopilot` | `npx sdd-squad gate autopilot` |
 
 Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prática**, **quem entregou cada parte**, **testes/riscos (`🟢/🟡/🔴`)** e **o que acontece se você aprovar agora**.
 
@@ -150,6 +150,7 @@ Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prát
 - `/sdd hotfix <bug>` — atalho rápido com teste de regressão, QA, Jenkins e PR
 - `/sdd investigate <fluxo>` — analisa um fluxo em **modo somente leitura** (gera mapa, regras implícitas e riscos em `_sdd/investigations/`)
 - `/sdd refactor <alvo>` — melhora estrutura/legibilidade **mantendo a mesma funcionalidade** (ancorado em `project-soul.md`, com baseline + CI + QA)
+- `/sdd pr-status` — checa status do GitHub Actions e comentários de review no PR aberto
 - `/sdd rollback <Txx|Onda>` — desfaz com segurança os commits atômicos e atualiza os quadros
 - `/sdd amend <ajuste>` — registra ajuste em `requirements.md` antes de alterar código
 - `/sdd pause` / `/sdd resume` — pausa e retoma demandas
@@ -163,7 +164,7 @@ npx sdd-squad status               # Progresso da demanda ativa (tasks e subtask
 npx sdd-squad <agente> status      # Report do agente (ex: arquiteto, bob, dan): andamento, % e o que falta
 npx sdd-squad status --agent bob   # Tarefas e % individual de um agente (bob, dan, larry...)
 npx sdd-squad validate [--diff]    # Valida backlog, cobertura REQ/AC, subtasks e files_scope (--diff)
-npx sdd-squad gate [modo]          # Consulta ou muda gate: task | piloto-automatico (auto)
+npx sdd-squad gate [modo]          # Consulta ou muda gate: task | autopilot (auto)
 npx sdd-squad mcp [list|add]       # Conecta MCPs (Jira, Trello, Figma, Stitch, IntelliJ, Playwright...)
 npx sdd-squad doctor               # Diagnostica instalação, harnesses, Git e conectores
 npx sdd-squad add-engine           # Adiciona novos harnesses depois da instalação

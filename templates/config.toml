@@ -14,9 +14,9 @@ doc_language = "{{DOC_LANGUAGE}}"
 requirements_design = true    # Gate humano obrigatório após Martin (requirements.md + design.md)
 tasks = true                  # Gate humano obrigatório após Elon (tasks.md com subtasks)
 parallel_dispatch = false     # Opcional: se true, Linus pede confirmação antes de cada onda paralela
-design = false                # Opcional: gate extra após Steve/Dieter (quando piloto-automatico = false)
+design = false                # Opcional: gate extra após Steve/Dieter (quando autopilot = false)
 db_migration = true           # Trava de segurança: pausa se Larry sinalizar mudança crítica de schema
-execution_level = "{{GATE_MODE}}"   # task (padrão) | piloto-automatico (alterável a qualquer momento)
+execution_level = "{{GATE_MODE}}"   # task (padrão) | autopilot (alterável a qualquer momento)
 pr_merge = true               # Gate humano obrigatório antes de merge/PR final
 max_auto_fix_retries = 2      # Após 2 falhas, para e escala para o dono ou Arquiteto (Martin)
 auto_compact_prompt = true    # Gera handoff.md compacto e oferece /compact ou /clear nos gates

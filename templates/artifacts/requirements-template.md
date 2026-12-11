@@ -23,8 +23,14 @@
 - Permissões e autenticação: ...
 - Falhas externas / timeout / concorrência: ...
 
-## 4. Fora de Escopo (Não será feito agora)
+## 4. Critérios de Sucesso (Métricas)
+- *(Ex.: Importação concluída em < 2 min; lista com 250 itens sem travamento.)*
+
+## 5. Fora de Escopo (Não será feito agora)
 - ...
 
-## 5. Emendas Registradas (se houver ajustes posteriores)
+## 6. Decisões em Aberto (não bloqueiam a Task 1)
+- *(Dúvidas futuras que podem ser decididas depois sem travar o início.)*
+
+## 7. Emendas Registradas (se houver ajustes posteriores)
 - *(Nenhuma até o momento)*

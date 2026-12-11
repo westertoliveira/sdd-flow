@@ -35,7 +35,7 @@ if (!command || command === '--help' || command === '-h') {
     install             Instala o sdd-squad e os 14 agentes no projeto atual
                         Opções: --yes (instalação rápida com padrões detectados)
     status              Mostra demanda ativa, progresso (tasks/subtasks) e gate atual
-    gate [modo]         Consulta ou altera o gate: task (padrão) | piloto-automatico
+    gate [modo]         Consulta ou altera o gate: task (padrão) | autopilot
     validate            Valida backlog.json, dependências, subtasks e limites de linhas
     doctor              Verifica saúde da instalação, harnesses, Git e Scribber
     mcp [list|add]      Conecta MCPs úteis (Jira, Trello, Figma, Stitch, IntelliJ, Playwright...)
@@ -47,11 +47,12 @@ if (!command || command === '--help' || command === '-h') {
     /sdd                          Inicia ou retoma o fluxo (requirements → design → tasks)
     /sdd status                   Linus responde em que pé está, o que foi feito e o que falta
     /sdd gate task                Padrão: pausa para aprovação após cada Task (<=30 min)
-    /sdd gate piloto-automatico   Contínuo: executa ondas, QA, CI e Review até o PR final
+    /sdd gate autopilot   Contínuo: executa ondas, QA, CI e Review até o PR final
     /sdd design-system            Catálogo de componentes e showroom dev-only
     /sdd hotfix <bug>             Correção rápida com teste de regressão, QA e PR
     /sdd investigate <fluxo>      Analisa fluxo em modo somente leitura (gera mapa e invariantes)
     /sdd refactor <alvo>          Melhora código mantendo comportamento (com baseline + QA/CI)
+    /sdd pr-status                Verifica checks do CI remoto e comentários de review no PR
     /sdd rollback <Txx>           Reverte com segurança commits de uma tarefa/onda
     /sdd pause | resume           Pausa a demanda atual ou retoma uma pausada
     /sdd sync                     Atualiza a alma, arquitetura e mapa do projeto

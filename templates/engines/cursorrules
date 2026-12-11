@@ -1,6 +1,6 @@
 <!-- sdd-squad -->
 # sdd-squad Rules
 
-Quando o usuário iniciar com `/sdd` ou `sdd-squad`, leia `.agents/skills/sdd/SKILL.md` e siga o fluxo completo de 14 agentes com execução paralela em ondas e gates humanos (`task | piloto-automatico`, Design, DB e PR/Merge).
+Quando o usuário iniciar com `/sdd` ou `sdd-squad`, leia `.agents/skills/sdd/SKILL.md` e siga o fluxo completo de 14 agentes com execução paralela em ondas e gates humanos (`task | autopilot`, Design, DB e PR/Merge).
 
 {{SDD_FLOW_POLICY}}

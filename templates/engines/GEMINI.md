@@ -6,7 +6,7 @@
 ## Como usar
 
 - `/sdd` — iniciar ou retomar o fluxo de desenvolvimento guiado por specs
-- `/sdd gate task | piloto-automatico` — ajustar o ritmo dos gates humanos a qualquer momento
+- `/sdd gate task | autopilot` — ajustar o ritmo dos gates humanos a qualquer momento
 - `/sdd sync` — sincronizar mapa do projeto após entregas
 - `/sdd-flow-help` — listar e explicar os 14 agentes e personas
 
