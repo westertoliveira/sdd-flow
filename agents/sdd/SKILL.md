@@ -45,6 +45,14 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
    - Reverte com segurança os commits atômicos da tarefa/onda informada (usando `git revert`, nunca `git reset --hard`), volta o status em `backlog.json` para `backlog`, atualiza `live-status.md` + `traceability.md` e aciona **Grace (`sdd-scribber`)** para atualizar Jira/Trello/Board.
 10. **`ajuda` | `help`**
    - Leia `sdd-flow-help/SKILL.md` e apresente o guia simples dos 14 agentes.
+11. **`investigate <fluxo ou módulo>`** *(inspirado no `sandeco/reversa`)*
+   - **100% somente leitura** (não edite nenhum código-fonte).
+   - Use **Alan (`sdd-escavador`) + Martin (`sdd-arquiteto`)** para rastrear entrada → cadeia de chamadas → regras implícitas → riscos do fluxo pedido.
+   - Salve o relatório em `_sdd/investigations/<slug>.md` usando `.sdd-flow/templates/investigation-template.md`, exiba link clicável `file://` e pergunte se o usuário quer abrir um `/sdd` ou `/sdd refactor` a partir dele.
+12. **`refactor <alvo ou fluxo>`** *(inspirado no `/reversa-refactor` ancorado em `project-soul.md`)*
+   - **Objetivo:** melhorar estrutura, legibilidade ou modularidade **mantendo exatamente a mesma funcionalidade**.
+   - **Baseline obrigatório:** rode **James (CI)** antes de mexer para garantir testes verdes (se não houver cobertura no alvo, peça teste de caracterização primeiro).
+   - **Martin (`sdd-arquiteto`)** gera `design.md` + `tasks.md` definindo as **invariantes que não podem quebrar** → **🛑 Gate 1** → **Bob/Dan** aplicam o refactor → **James (CI)** → **Margaret (QA de regressão)** → **Guido (Reviewer com diff transparente)** → **🛑 Gate PR/Merge**.
 
 ## Ao ser ativada (fluxo padrão)
 

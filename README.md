@@ -148,6 +148,8 @@ Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prát
 - `/sdd status` *(ou "qual o status?" / "em que pé está?")* — **Linus** mostra o que já foi feito, o que está rodando e o que falta
 - `/sdd design-system` — cataloga componentes, gera/estende Design System e cria showroom dev-only
 - `/sdd hotfix <bug>` — atalho rápido com teste de regressão, QA, Jenkins e PR
+- `/sdd investigate <fluxo>` — analisa um fluxo em **modo somente leitura** (gera mapa, regras implícitas e riscos em `_sdd/investigations/`)
+- `/sdd refactor <alvo>` — melhora estrutura/legibilidade **mantendo a mesma funcionalidade** (ancorado em `project-soul.md`, com baseline + CI + QA)
 - `/sdd rollback <Txx|Onda>` — desfaz com segurança os commits atômicos e atualiza os quadros
 - `/sdd amend <ajuste>` — registra ajuste em `requirements.md` antes de alterar código
 - `/sdd pause` / `/sdd resume` — pausa e retoma demandas
