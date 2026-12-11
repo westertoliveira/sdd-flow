@@ -89,6 +89,8 @@ try {
   // 4. status, validate e doctor
   const statusOut = runCli(tmpProject, ['status']);
   check(statusOut.includes('Gate ativo:') && statusOut.includes('piloto-automatico'), 'status exibiu gate ativo atualizado');
+  const archStatusOut = runCli(tmpProject, ['arquiteto', 'status']);
+  check(archStatusOut.includes('sdd-squad: Status do Projeto'), 'sdd-squad <agente> status roteou para report do agente');
   const validateOut = runCli(tmpProject, ['validate']);
   check(validateOut.includes('Validação concluída'), 'validate executou com sucesso');
   const doctorOut = runCli(tmpProject, ['doctor']);

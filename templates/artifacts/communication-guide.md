@@ -1,6 +1,6 @@
-# Guia de Comunicação Clara (sdd-flow)
+# Guia de Comunicação Clara (sdd-squad)
 
-Todos os agentes do `sdd-flow` seguem estas regras para garantir **linguagem de fácil entendimento**:
+Todos os agentes do `sdd-squad` seguem estas regras para garantir **linguagem humana e transparência** (tanto com o usuário quanto entre si):
 
 1. **Resumo primeiro:** Comece todo documento ou parecer com um bloco de **3 a 5 linhas** explicando o essencial sem jargão.
 2. **Explique o "por quê" antes do "como":** Antes de listar arquivos ou código, diga qual problema está sendo resolvido e que valor isso entrega.
@@ -8,6 +8,8 @@ Todos os agentes do `sdd-flow` seguem estas regras para garantir **linguagem de 
    - 🟢 **OK / Aprovado / Confirmado**
    - 🟡 **Atenção / Ressalva / Inferido**
    - 🔴 **Bloqueio / Reprovado / Falta decisão humana**
-4. **Frases curtas e listas objetivas:** Prefira bullets curtos e tabelas a blocos gigantes de texto.
-5. **Traduza termos técnicos sempre (obrigatório):** Nunca solte palavras como *migration*, *endpoint*, *payload*, *hook*, *pipeline*, *branch* ou *PR* sem explicar em 1 frase simples o que isso faz na prática (ex.: *"migration (atualização segura das tabelas do banco)"*).
-6. **Nos Gates Humanos, fale como para alguém de produto/júnior:** Sempre explique em linguagem do dia a dia: **o que mudou na prática**, **quem (qual persona) fez o quê**, **se passou nos testes e no Jenkins local**, e **o que acontece se você aprovar agora**.
+4. **Linguagem humana entre os agentes (Handoffs):** Nos retornos e passagens de bastão entre agentes, escreva **2 a 4 linhas em português direto** explicando o que foi entregue, o que falta e eventuais cuidados (mantendo `REQ-xx`/`Txx` apenas como etiquetas de rastreio).
+5. **Links clicáveis nos artefatos e gates:** Sempre inclua links `file://` clicáveis (abrem no agente ou VS Code) para `requirements.md`, `design.md` e `tasks.md` nos resumos e gates.
+6. **Diff transparente de código:** Nos Gates e na linha `Entrega:` de `tasks.md`, mostre os arquivos alterados (`git diff --stat` com `+linhas / -linhas`), link clicável e **1 frase simples** explicando o que mudou em cada arquivo.
+7. **Traduza termos técnicos sempre:** Nunca solte palavras como *migration*, *endpoint*, *payload*, *hook*, *pipeline*, *branch* ou *PR* sem explicar em 1 frase simples o que isso faz na prática.
+8. **Nos Gates Humanos, fale como para alguém de produto/júnior:** Explique **o que mudou na prática**, **quem fez o quê**, **se passou no CI (`James`) e QA (`Margaret`)**, e **o que acontece se aprovar agora**.

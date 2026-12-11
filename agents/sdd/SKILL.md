@@ -34,8 +34,9 @@ Antes de seguir o pipeline, verifique se a mensagem do usuário traz um comando 
    - Registre o ajuste na seção `## 5. Emendas Registradas` de `_sdd/specs/<id>/requirements.md` (ou `spec.md` em demandas legadas), avalie com o usuário se exige atualizar `design.md` e `tasks.md` / `backlog.json` do **Elon (Planner)**, e só então devolva para execução.
 5. **`sync`**
    - Acione **Alan (`sdd-escavador`)** em modo **atualização incremental** para sincronizar `_sdd/context/project-soul.md`, `project-profile.json` e `project-map.md`.
-6. **`status` | `qual o status` | `em que pé está`**
-   - Delegue para **Linus (`sdd-coordinator`)** em modo **Consulta de Status** (seção 6 do `sdd-coordinator/SKILL.md`) para responder em linguagem fácil: em que pé está, o que já foi feito, o que está em andamento, o que falta e eventuais bloqueios.
+6. **`status [arquiteto]` | `qual o status` | `em que pé está`**
+   - Se o usuário pedir **`status arquiteto`** (ou `status martin`), apresente o report consolidado do desenvolvimento atual: **% concluída (tasks e subtasks)**, **tarefas em andamento**, **o que falta**, e links clicáveis (`file://`) para `requirements.md`, `design.md` e `tasks.md`.
+   - Caso contrário, delegue para **Linus (`sdd-coordinator`)** em modo **Consulta de Status** para responder em linguagem fácil.
 7. **`design-system` | `biblioteca de componentes`**
    - Acione **Alan (`sdd-escavador`)** para catalogar componentes existentes em `_sdd/design-system/components-catalog.md` → **Dieter (`sdd-ui-design`)** para gerar/atualizar o Design System (`design-system.md` + `tokens.json`) seguindo o padrão atual ou a partir do pedido → e, se o usuário quiser a tela visual, **Dan (`sdd-dev-senior-frontend`)** gera a página de **Biblioteca de Componentes apenas em modo DEV** (bloqueada em produção).
 8. **`hotfix <descrição>`**
@@ -65,7 +66,7 @@ Sequência do pipeline:
 1. **Alan — Escavador (`sdd-escavador`)** — Executa automaticamente se `_sdd/context/project-soul.md` ou `project-profile.json` não existirem. Extrai a **Alma do Projeto** (`project-soul.md` ≤ 60 linhas), `architecture.md`, stack, libs/componentes UI, testes e CI.
 2. **Martin — Arquiteto (`sdd-arquiteto`)** — Recebe a demanda + alma/arquitetura do projeto e cria `_sdd/specs/<id>/requirements.md` (padrão EARS `REQ-xx`/`AC-xx.y`, usando **`grill-me`** quando houver ambiguidade) e `_sdd/specs/<id>/design.md` (com *Reviewed Design Loop* automático antes do gate).
    - **🛑 GATE 1 OBRIGATÓRIO (`requirements.md` + `design.md`):** Nunca avance para o Planner sem aprovação explícita do usuário.
-3. **Elon — Planner (`sdd-planner`)** — Fatia `requirements.md` + `design.md` aprovados em tarefas de **≤ 30 minutos**, **verticais e incrementais**, já incluindo tarefas explícitas de **`ux`** e **`ui`** quando aplicável e **subtasks (`STxx.y`)** detalhadas, com `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `_sdd/specs/<id>/tasks.md` (checklist vivo padrão Kiro) e `backlog.json`.
+3. **Elon — Planner (`sdd-planner`)** — Fatia `requirements.md` + `design.md` aprovados em **funcionalidades verticais únicas e testáveis** (1 Task = 1 funcionalidade completa, com **subtasks `STxx.y`** como checklist interno), já incluindo tarefas explícitas de **`ux`** e **`ui`** quando aplicável, `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `_sdd/specs/<id>/tasks.md` e `backlog.json`.
    - **🛑 GATE 2 OBRIGATÓRIO (`tasks.md`):** Nunca inicie implementação sem aprovação explícita do usuário.
    - **Escolha rápida de ritmo (apenas 2 modos):** Logo após aprovar `tasks.md`, pergunte em 2 linhas:
      *"Deseja manter o padrão **`task`** (pausa a cada tarefa) ou rodar em **`piloto-automatico`** (executa tudo até o Gate final de PR)?"*
@@ -73,11 +74,11 @@ Sequência do pipeline:
 4. **Grace — Scribber (`sdd-scribber`)** — Cadastra todo o backlog (Épicos, Histórias, **Tasks** e **Subtasks** em checklists/subtasks nativas) no Jira/Trello/GitHub/Linear e mantém `_sdd/specs/<id>/tasks.md` e `board.md` sincronizados.
 5. **Execução Paralela em Ondas (estilo Ralph — 1 task limpa por vez) — Linus (`sdd-coordinator`):**
    - **Linus** avalia `backlog.json`, identifica tarefas independentes sem conflito de `files_scope` e dispara em paralelo os especialistas adequados (`Steve` UX, `Dieter` UI, `Larry` DB, `Bob #1/#2/#3` Backend, `Dan #1/#2` Frontend) — cada um com contexto limpo focado na sua task + subtasks.
-   - **Devs nunca editam `tasks.md` diretamente** (evita conflitos em paralelo): apenas reportam a conclusão e **Linus/Grace** marcam `[x]` nas **subtasks** e na **task** em `tasks.md` + Trello/Jira imediatamente após CADA tarefa.
+   - **Devs nunca editam `tasks.md` diretamente** (evita conflitos em paralelo): devolvem um handoff em linguagem humana + `git diff --stat` resumido, e **Linus/Grace** marcam `[x]` nas **subtasks** e na **task** em `tasks.md` em tempo real (e sincronizam Jira/Trello nos checkpoints maiores).
    - **🛑 Trava de Segurança DB (`gates.db_migration = true`):** Pausa se `Larry` sinalizar `critical_schema_change: true`.
    - **Canal `Dan ↔ Steve/Dieter`:** Se **Dan** reportar `DESIGN_FEEDBACK_REQUEST`, **Linus** aciona **Steve/Dieter** para atualizar `design.md` antes de concluir a tela.
-   - **Gate `task`:** Se `gate_mode == "task"`, pausa após cada task concluída para aprovação humana. Se `gate_mode == "piloto-automatico"`, segue direto até a verificação final.
-   - **Verificação da Onda/Feature (`Margaret` QA + `James` CI/Jenkins):** Rodam **depois** que os devs terminam (e **em paralelo entre si**). **James** executa testes, build e a esteira do **Jenkins local** (quando configurada). Se algum reprovar, devolvem ao responsável (até `max_auto_fix_retries`).
+   - **Gate `task`:** Se `gate_mode == "task"`, pausa após cada task concluída mostrando **diff transparente** e links clicáveis para `requirements.md`, `design.md` e `tasks.md`. Se `gate_mode == "piloto-automatico"`, segue direto até a verificação final.
+   - **Verificação em Sequência (`James` CI → `Margaret` QA):** Primeiro **James (CI)** executa lint, typecheck, build, testes e Jenkins local. Só após `🟢 PASS` do CI, **Margaret (QA)** valida os critérios `AC-xx.y`, casos de borda e segurança. Se algum reprovar, devolve ao responsável (máx. `2` retries; na 2ª falha, **para e escala para o dono ou para o Arquiteto `Martin`**).
 6. **Fechamento da Feature/História — Guido (`sdd-reviewer`) & PR no GitHub:**
    - Cruza as fontes obrigatórias: **`requirements.md` + `design.md` + `tasks.md` + Parecer QA (`Margaret`) + Relatório CI/Jenkins (`James`)**.
    - **Regra absoluta:** Só abre o **🛑 GATE 3 (PR / MERGE)** se **QA (`Margaret`)** e **CI / Jenkins local (`James`)** estiverem **`🟢 PASS`**.

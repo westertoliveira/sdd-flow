@@ -64,6 +64,11 @@ if (command === '--version' || command === '-v') {
 }
 
 if (!commands[command]) {
+  if (args[0] === 'status') {
+    const mod = await commands.status();
+    await mod.default([command, ...args.slice(1)]);
+    process.exit(0);
+  }
   console.error(`\n  Comando desconhecido: "${command}"`);
   console.error('  Execute "npx sdd-squad --help" para ver os comandos disponíveis.\n');
   process.exit(1);

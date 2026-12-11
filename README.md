@@ -56,10 +56,15 @@ flowchart TD
 
     L --> Onda
     DB -.->|"se crítico"| GDB{"🛑 Trava DB Migration"}
-    Onda -->|"após CADA task"| GR2["Grace marca [x] em tasks.md + Subtasks Trello/Jira"]
-    Onda -->|"se gate=task"| GT{"🛑 Gate Task"}
-    Onda --> QACI["12. Margaret (QA) + 13. James (CI / Jenkins local)"]
-    QACI --> GUI["14. Guido (Reviewer + Auditoria)"]
+    Onda -->|"após CADA task"| GR2["Grace atualiza tasks.md em tempo real<br/>(Jira/Trello nos checkpoints)"]
+    GR2 -->|"se gate=task"| GT{"🛑 GATE TASK<br/>Diff transparente + links"}
+    GT -->|Próxima Task| L
+    GR2 -->|"piloto-automatico / fim"| CI["12. James (CI / Jenkins local)<br/>Lint + typecheck + build + testes"]
+    GT -->|Fim das tasks| CI
+    CI -->|"🟢 PASS"| QA["13. Margaret (QA)<br/>Valida AC-xx.y + borda + segurança"]
+    CI -->|"🔴 Reprovado (2x → Dono/Martin)"| L
+    QA -->|"🔴 Reprovado (2x → Dono/Martin)"| L
+    QA -->|"🟢 PASS"| GUI["14. Guido (Reviewer + Diff/Auditoria)"]
     GUI --> G3{"🛑 Gate 3: PR / Merge"}
     G3 -->|Aprovado| PR["Abre PR no GitHub + release-notes.md"]
 ```
@@ -108,7 +113,8 @@ flowchart TD
 - **3 arquivos legíveis por feature (`_sdd/specs/<id>/`):** `requirements.md` (requisitos + EARS) → `design.md` (arquitetura + pré-review) → `tasks.md` (checklist vivo único com **tasks**, **subtasks `STxx.y`**, vínculo direto com `REQ-xx`/`AC-xx.y` e evidências inline).
 - **Status Oficiais nos Quadros (Jira, Trello, GitHub, Linear e `board.md`):**
   `Backlog` → `Especificação` → `Em Progresso` → `Pronto para Testes` → `QA` → `Review` → `PR Aberto` → `Concluído` *(+ `Bloqueado`)*.
-- **Grace (`sdd-scribber`) após CADA task:** atribui o card ao **dono (`user_name`)**, sincroniza **subtasks e critérios de aceite em checklists/subtasks nativas** no Trello/Jira, marca `[x]` no `tasks.md` e anexa evidências clicáveis (commit, QA, Jenkins local e PR).
+- **Grace (`sdd-scribber`) em tempo real + checkpoints:** atualiza `tasks.md` e links clicáveis em **tempo real** após cada task/subtask, e sincroniza Jira/Trello nos **checkpoints maiores** (backlog inicial, início da História/Épico, fim de Onda, QA e PR/Concluído).
+- **Diff transparente + Linguagem humana entre agentes:** nos gates e entregas, exibe `git diff --stat` com 1 frase simples por arquivo, e os handoffs entre agentes são escritos em português direto.
 
 ### 4. Prototipagem Editável, Google Stitch & Showroom Dev-Only
 - **Protótipo Visual antes do Código (`prototypes/<Hxx>-preview.html` ou Stitch):** **Steve (UX)** e **Dieter (UI)** captam fontes, estilo, paleta, biblioteca e responsividade (a partir do código, print, URL ou **Google Stitch MCP**: `npx sdd-squad mcp add stitch`) e geram um **protótipo editável interativo** (com alternância de *Sucesso / Carregando / Vazio / Erro* e *Desktop / Tablet / Mobile*). Você itera no protótipo **antes** do **Dan** escrever código de produção — e qualquer melhoria sugerida respeita a identidade visual sem descaracterizar o sistema.
@@ -152,6 +158,7 @@ Todo gate apresenta um resumo descritivo sem jargão: **o que foi feito na prát
 ```bash
 npx sdd-squad install              # Instala no projeto atual
 npx sdd-squad status               # Progresso da demanda ativa (tasks e subtasks)
+npx sdd-squad <agente> status      # Report do agente (ex: arquiteto, bob, dan): andamento, % e o que falta
 npx sdd-squad status --agent bob   # Tarefas e % individual de um agente (bob, dan, larry...)
 npx sdd-squad validate             # Valida backlog.json, ciclos, subtasks e tetos de linhas
 npx sdd-squad gate [modo]          # Consulta ou muda gate: task | piloto-automatico (auto)

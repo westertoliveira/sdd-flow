@@ -40,7 +40,10 @@ Leia `references/adapters.md` e siga esta ordem de prioridade (sem nunca travar 
    - Atualize `_sdd/demands/<id>/board.md` usando `.sdd-flow/templates/board-template.md`.
    - Gere/atualize `_sdd/demands/<id>/exports/jira.csv` e `_sdd/demands/<id>/exports/trello.json` para importação em 1 clique caso o usuário esteja sem integração ativa.
 
-## Momentos em que você é acionada (Obrigatório — NUNCA pular ao fim de cada task)
+## Momentos em que você é acionada (`tasks.md` em tempo real; Jira/Trello por checkpoints)
+
+- **`_sdd/specs/<id>/tasks.md`:** atualizado **em tempo real** após cada task/subtask concluída.
+- **Jira / Trello / GitHub / Linear (`sync_mode = "checkpoints"`):** sincronizado apenas nos **marcos principais** (backlog inicial, início da História/Épico em desenvolvimento, fechamento de Onda/checkpoint maior, QA e PR/Concluído) para evitar lentidão de API.
 
 1. **Após Spec do Martin (`specification`):** se já houver card do Épico/História, mova para **Especificação**.
 2. **Cadastro inicial (logo após Gate do Elon / Planner):**

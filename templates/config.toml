@@ -18,7 +18,7 @@ design = false                # Opcional: gate extra após Steve/Dieter (quando 
 db_migration = true           # Trava de segurança: pausa se Larry sinalizar mudança crítica de schema
 execution_level = "{{GATE_MODE}}"   # task (padrão) | piloto-automatico (alterável a qualquer momento)
 pr_merge = true               # Gate humano obrigatório antes de merge/PR final
-max_auto_fix_retries = 2      # Tentativas automáticas de correção quando QA/CI/Reviewer reprovam
+max_auto_fix_retries = 2      # Após 2 falhas, para e escala para o dono ou Arquiteto (Martin)
 auto_compact_prompt = true    # Gera handoff.md compacto e oferece /compact ou /clear nos gates
 delegation_mode = "subagents" # subagents (padrão: 1 subagente isolado por papel) | inline
 
@@ -43,6 +43,7 @@ require_clean_tree = true
 [scribber]
 provider = "{{TRACKER_PROVIDER}}"      # auto | jira | trello | github | linear | local
 sync_local_board = true
+sync_mode = "checkpoints"             # checkpoints (backlog, início história/épico, fim de onda, QA, PR) | task
 
 [engines]
 installed = [
