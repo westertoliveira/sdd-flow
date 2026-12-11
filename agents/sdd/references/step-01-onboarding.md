@@ -1,13 +1,13 @@
-# Passo 1 — Onboarding e Início de Nova Demanda
+# Passo 1 — Início Rápido de Nova Demanda (Estilo Kiro — Sem Enrolação)
 
-1. Cumprimente `user_name` em linguagem simples e informe o modo de gate atual (`gate_mode`).
-2. Verifique se `_sdd/context/project-profile.json` existe:
-   - **Se NÃO existir:** informe que vai delegar o subagente **SDD Escavador** para analisar o projeto primeiro (stack, padrões, testes e CI) — funciona tanto em projeto existente quanto em projeto novo (greenfield). Siga `references/subagent-delegation.md` apontando para `sdd-escavador/SKILL.md`.
-   - **Se JÁ existir:** informe brevemente a stack detectada e pergunte se deseja usar o mapa atual ou rodar `sync` para atualizar.
-3. Se o usuário ainda não descreveu a demanda, pergunte em uma frase simples:
-   > "Qual funcionalidade, melhoria ou correção você quer construir agora? Pode descrever com suas próprias palavras."
-4. Gere o identificador da demanda:
-   - Conte as pastas existentes em `_sdd/demands/` e crie o próximo ID sequencial: `D001-<slug-curto>` (ex: `D001-login-social`).
-   - Crie `_sdd/demands/<id>/` e registre `active_demand = "<id>"` em `.sdd-flow/state.json`.
-   - Registre o início em `_sdd/demands/<id>/timeline.jsonl`.
-5. Delegue um subagente isolado **SDD Arquiteto** (seguindo `references/subagent-delegation.md`, apontando para `sdd-arquiteto/SKILL.md`) passando a demanda e o caminho de `_sdd/context/project-profile.json` + `_sdd/context/project-map.md`.
+> **Regra anti-verborragia:** Nunca faça discurso de boas-vindas, não explique o processo interno dos 14 agentes e não pergunte *"deseja usar o mapa atual ou rodar sync?"*. Vá direto ao ponto.
+
+1. **Se o usuário ainda NÃO informou a demanda (digitou apenas `/sdd`):**
+   - Responda em **1 única linha**:
+     > `ᗣ **Mark:** Qual demanda, problema, bug ou melhoria vamos construir? (Gate atual: \`<gate_mode>\`)`
+2. **Assim que a demanda (ou arquivo de requisitos) for informada:**
+   - **Contexto/Steering:** se `_sdd/steering/` ou `_sdd/context/project-soul.md` ainda não existir, acione **Alan (`sdd-escavador`)** diretamente (sem pedir permissão) para mapear o projeto (`existing` ou `greenfield`). Se já existir, apenas reutilize.
+   - **Pasta da feature:** crie `_sdd/specs/D00X-<slug-curto>/` (próximo número sequencial), salve `active_demand` em `.sdd-flow/state.json` e registre em `timeline.jsonl`.
+   - **Acione Martin (`sdd-arquiteto`):**
+     - Se houver decisões abertas (stack, auth, banco, escopo), **Martin** faz **no máximo 2–3 perguntas curtas numeradas (`[1] a / b / c`)** por rodada até fechar o escopo.
+     - Se tudo já estiver claro, **Martin** já gera `requirements.md` (`RF` + `RN` + EARS) e `design.md` (Arquitetura + Fluxo Mermaid + Estrutura de Pastas) e abre o **🛑 Gate 1** imediatamente.

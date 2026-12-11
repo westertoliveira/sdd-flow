@@ -1,24 +1,21 @@
 <!-- sdd-squad -->
 # sdd-squad
 
-> Fluxo multiagente de desenvolvimento guiado por especificações instalado neste projeto.
+> Fluxo multiagente guiado por especificações (`requirements → design → tasks` + `subtasks`).
 
-## Como usar no chat
+## Comandos Rápidos
+- `/sdd` — iniciar nova demanda ou retomar de onde parou
+- `/sdd gate task` — padrão: pausa após cada Task (resumo `✅`, diff recolhível e `DESFAZER`)
+- `/sdd gate autopilot` — contínuo: executa ondas, CI, QA e Review até o PR final
+- `/sdd investigate <fluxo>` — analisa fluxo em modo somente leitura
+- `/sdd refactor <alvo>` — melhora código mantendo comportamento
+- `/sdd pr-status` — checa CI remoto e comentários no PR
+- `/sdd sync` — atualiza Alma e Steering (`product`, `tech`, `structure` e módulos)
+- `/sdd-flow-help` — explicação simples dos 14 agentes
 
-- `/sdd` — iniciar nova demanda ou retomar o fluxo exatamente de onde parou
-- `/sdd gate task` — mais controle (pausa a cada tarefa de até 30 min)
-- `/sdd gate wave` — paralelo controlado (pausa ao fim de cada onda paralela)
-- `/sdd gate history` — equilibrado (pausa ao fim de cada história)
-- `/sdd gate epic` — mais rápido (pausa ao fim de cada épico)
-- `/sdd pause` / `/sdd resume` — pausar demanda atual ou retomar demanda pausada
-- `/sdd sync` — atualizar o mapa do projeto após entregas
-- `/sdd-flow-help` — explicação simples dos 14 agentes e personas
-
-## Comportamento ao ativar
-
-Quando o usuário digitar `/sdd` ou `sdd-squad`:
-
-1. Carregue o skill `sdd-squad` em `.claude/skills/sdd/SKILL.md` (ou `.agents/skills/sdd/SKILL.md`).
-2. Leia o `SKILL.md` na íntegra e siga exatamente o fluxo orquestrado.
+## Instrução de Execução
+Quando o usuário digitar `/sdd`, `/sdd-squad` ou `/sdd-flow`:
+1. Carregue `.claude/skills/sdd/SKILL.md` (ou `.agents/skills/sdd/SKILL.md`).
+2. Seja objetivo no padrão Kiro: sem conversa fiada, perguntas curtas `[1] a/b/c` apenas quando houver decisão aberta, e avance direto para os gates.
 
 {{SDD_FLOW_POLICY}}

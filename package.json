@@ -1,6 +1,6 @@
 {
   "name": "sdd-squad",
-  "version": "2.0.7",
+  "version": "2.0.8",
   "description": "Multi-agent Specification-Driven Development (SDD) workflow for any AI coding harness and any tech stack",
   "bin": {
     "sdd-squad": "bin/sdd-squad.js",
