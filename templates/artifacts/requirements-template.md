@@ -7,18 +7,22 @@
 - **Para quem:** ...
 - **Resultado esperado:** ...
 
-## 2. Requisitos e Critérios de Aceite (Padrão EARS)
+## 2. Requisitos Funcionais (`RF`) e Critérios de Aceite (Padrão EARS)
 
-### REQ-01 — [Nome curto do requisito]
+### RF-01 (`REQ-01`) — [Nome curto do requisito]
 > **História:** Como [usuário/ator], quero [ação], para [benefício].
 - [ ] **AC-01.1:** **Quando** [gatilho/condição], **o sistema deve** [comportamento esperado e verificável].
 - [ ] **AC-01.2:** **Se** [condição de erro/borda], **então o sistema deve** [tratamento esperado].
 
-### REQ-02 — [Nome curto do requisito]
+### RF-02 (`REQ-02`) — [Nome curto do requisito]
 > **História:** Como [usuário/ator], quero [ação], para [benefício].
 - [ ] **AC-02.1:** **Enquanto** [estado], **quando** [ação], **o sistema deve** [comportamento esperado].
 
-## 3. Casos de Borda e Segurança
+## 3. Regras de Negócio (`RN`)
+- **RN-01:** [Restrição ou invariante obrigatória do domínio que nunca pode ser violada.]
+- **RN-02:** [Outra regra de negócio clara e verificável.]
+
+## 4. Casos de Borda e Segurança
 - Entradas inválidas / vazias: ...
 - Permissões e autenticação: ...
 - Falhas externas / timeout / concorrência: ...

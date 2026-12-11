@@ -63,7 +63,8 @@ Registre a decisão em `_sdd/demands/<id>/gates-log.jsonl`.
 
 Para cada subagente disparado na Onda, passe **apenas o mínimo necessário**:
 - Caminho do `SKILL.md` do agente e `.sdd-flow/templates/communication-guide.md`
-- `_sdd/context/project-soul.md` (≤ 60 linhas — âncora obrigatória)
+- `_sdd/context/project-soul.md` (≤ 60 linhas — âncora obrigatória) e `_sdd/steering/{product,tech,structure}.md` (≤ 45 linhas cada)
+- **Steering de Módulo sob demanda:** verifique `_sdd/steering/modules/*.md`; se o `paths:` do módulo bater com o `files_scope` da task, inclua **apenas esse arquivo de módulo** no Context Slice (para o dev conhecer as regras/invariantes daquela parte sem ler outros módulos).
 - `_sdd/context/lessons-learned.md` (se existir, ≤ 25 linhas — evita repetir erros de ambiente/padrão)
 - `_sdd/demands/<id>/handoff.md` (≤ 45 linhas)
 - Dados **somente da tarefa `Txx`** (título, `DoD`, `subtasks`, `files_scope`, `spec_refs`)

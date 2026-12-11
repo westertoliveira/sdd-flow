@@ -73,7 +73,7 @@ Antes de acionar o primeiro especialista, leia `references/subagent-delegation.m
 
 Sequência do pipeline:
 
-1. **Alan — Escavador (`sdd-escavador`)** — Executa automaticamente se `_sdd/context/project-soul.md` ou `project-profile.json` não existirem. Extrai a **Alma do Projeto** (`project-soul.md` ≤ 60 linhas), `architecture.md`, stack, libs/componentes UI, testes e CI.
+1. **Alan — Escavador (`sdd-escavador`)** — Executa automaticamente se `_sdd/context/project-soul.md` ou `_sdd/steering/` não existirem. Extrai a **Alma do Projeto** (`project-soul.md` ≤ 60 linhas), **Steering de Projeto** (`_sdd/steering/{product,tech,structure}.md` ≤ 45 linhas cada), **Steering de Módulo** sob demanda (`_sdd/steering/modules/<modulo>.md`), stack, libs/componentes UI, testes e CI.
 2. **Martin — Arquiteto (`sdd-arquiteto`)** — Recebe a demanda + alma/arquitetura do projeto e cria `_sdd/specs/<id>/requirements.md` (padrão EARS `REQ-xx`/`AC-xx.y`, usando **`grill-me`** quando houver ambiguidade) e `_sdd/specs/<id>/design.md` (com *Reviewed Design Loop* automático antes do gate).
    - **🛑 GATE 1 OBRIGATÓRIO (`requirements.md` + `design.md`):** Nunca avance para o Planner sem aprovação explícita do usuário.
 3. **Elon — Planner (`sdd-planner`)** — Fatia `requirements.md` + `design.md` aprovados em **funcionalidades verticais únicas e testáveis** (1 Task = 1 funcionalidade completa, com **subtasks `STxx.y`** como checklist interno), já incluindo tarefas explícitas de **`ux`** e **`ui`** quando aplicável, `specialty`, `depends_on`, `files_scope` e `spec_refs`. Gera `_sdd/specs/<id>/tasks.md` e `backlog.json`.
@@ -95,7 +95,7 @@ Sequência do pipeline:
    - Ao usuário aprovar no Gate (e se `ci.auto_create_pr = true`): faça o push da branch e **crie o Pull Request no GitHub** (`gh pr create` ou MCP do GitHub) com título claro, resumo em linguagem simples e critérios de aceite atendidos.
    - Acione **Grace (`sdd-scribber`)** para marcar `tasks.md` + Jira/Trello como concluídos e anexar o link do PR.
 7. **Fechamento / Release Notes:**
-   - Gere `_sdd/specs/<id>/release-notes.md` (quando aplicável) e ofereça `sync` para atualizar `project-soul.md` / `architecture.md`.
+   - Gere `_sdd/specs/<id>/release-notes.md` (quando aplicável) e ofereça `sync` para atualizar `project-soul.md` e `_sdd/steering/` (incluindo os módulos tocados).
 
 ## Handoff Compacto e Economia de Contexto
 

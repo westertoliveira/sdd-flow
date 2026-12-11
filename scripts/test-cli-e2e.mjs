@@ -182,10 +182,17 @@ try {
     'utf8'
   );
 
+  const legacySkillDir = join(tmpV1, '.agents', 'skills', 'sdd-flow');
+  mkdirSync(legacySkillDir, { recursive: true });
+  writeFileSync(join(legacySkillDir, 'SKILL.md'), '# legacy\n', 'utf8');
+  writeFileSync(join(tmpV1, '.sdd-flow', 'templates', 'spec-template.md'), '# legacy\n', 'utf8');
+
   runCli(tmpV1, ['update', '--yes']);
   const migratedState = JSON.parse(readFileSync(statePath, 'utf8'));
   const specDir = join(tmpV1, '_sdd', 'specs', 'D001-login');
   const backups = readdirSync(join(tmpV1, '.sdd-flow', 'backups'));
+  check(!existsSync(legacySkillDir), 'update removeu pasta de skill legada (.agents/skills/sdd-flow)');
+  check(!existsSync(join(tmpV1, '.sdd-flow', 'templates', 'spec-template.md')), 'update removeu template legado (spec-template.md)');
   check(migratedState.gate_mode === 'autopilot', 'migração v1→v2 normalizou gate_mode "history" para "autopilot"');
   check(backups.some((b) => b.startsWith('v1-')), 'migração v1→v2 criou backup em .sdd-flow/backups/');
   check(existsSync(join(specDir, 'requirements.md')) && existsSync(join(specDir, 'design.md')), 'migração v1→v2 gerou requirements.md e design.md');

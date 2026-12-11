@@ -10,7 +10,7 @@ Todos os agentes do `sdd-squad` seguem estas regras para garantir **linguagem hu
    - 🔴 **Bloqueio / Reprovado / Falta decisão humana**
 4. **Linguagem humana entre os agentes (Handoffs):** Nos retornos e passagens de bastão entre agentes, escreva **2 a 4 linhas em português direto** explicando o que foi entregue, o que falta e eventuais cuidados (mantendo `REQ-xx`/`Txx` apenas como etiquetas de rastreio).
 5. **Links clicáveis nos artefatos e gates:** Sempre inclua links `file://` clicáveis (abrem no agente ou VS Code) para `requirements.md`, `design.md` e `tasks.md` nos resumos e gates.
-6. **Diff transparente de código:** Nos Gates e na linha `Entrega:` de `tasks.md`, mostre os arquivos alterados (`git diff --stat` com `+linhas / -linhas`), link clicável e **1 frase simples** explicando o que mudou em cada arquivo.
+6. **Diff transparente recolhível:** Nos Gates, apresente o `git diff --stat` (com `+linhas / -linhas`, link clicável e 1 frase simples por arquivo) dentro de um bloco recolhível `<details><summary>📄 Ver diff alterado (...)</summary>...</details>` para expandir sob demanda sem poluir o chat.
 7. **Traduza termos técnicos sempre:** Nunca solte palavras como *migration*, *endpoint*, *payload*, *hook*, *pipeline*, *branch* ou *PR* sem explicar em 1 frase simples o que isso faz na prática.
 8. **Nos Gates Humanos, fale como para alguém de produto/júnior:** Explique **o que mudou na prática**, **quem fez o quê**, **se passou no CI (`James`) e QA (`Margaret`)**, e **o que acontece se aprovar agora**.
 9. **Idioma dos documentos (`doc_language`):** Leia `doc_language` em `.sdd-flow/state.json` (`pt-br`, `en` ou `es`) e gere todos os cabeçalhos, critérios e descrições de `requirements.md`, `design.md` e `tasks.md` nesse idioma.

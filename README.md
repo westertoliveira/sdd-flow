@@ -38,7 +38,7 @@ npx sdd-squad install --yes
 
 ```mermaid
 flowchart TD
-    M["1. Mark (Orquestrador)"] --> A["2. Alan (Escavador + Alma + Arquitetura)"]
+    M["1. Mark (Orquestrador)"] --> A["2. Alan (Escavador + Alma + Steering)"]
     A --> MA["3. Martin (requirements.md + design.md + Review Loop)"]
     MA --> G1{"🛑 Gate 1: Requirements + Design"}
     G1 --> E["4. Elon (tasks.md + subtasks + backlog.json)"]
@@ -103,7 +103,7 @@ flowchart TD
 - Ao final da entrega de cada tarefa, **Linus** confere `git diff --name-only` contra o `files_scope` combinado.
 
 ### 2. Economia de Tokens & Assertividade (Ancoragem Local)
-- **Alma do Projeto (`_sdd/context/project-soul.md` ≤ 60 linhas):** gerada por **Alan** (reaproveitando `.reversa/soul.md` se existir) com propósito, entidades centrais, invariantes e **arquivos-modelo (*Golden Examples*)**.
+- **Alma + Steering (`_sdd/context/project-soul.md` + `_sdd/steering/`):** **Alan** gera `product.md`, `tech.md` e `structure.md` (≤ 45 linhas cada) no nível do projeto e cria `modules/<modulo>.md` (≤ 50 linhas) **sob demanda** para módulos mapeados — **Linus** carrega automaticamente o steering do módulo quando `files_scope` toca seus `paths`.
 - **Ancoragem no Módulo Vizinho:** antes de codar, **Bob** e **Dan** leem apenas **1 ou 2 arquivos-modelo** do mesmo módulo (ou irmão mais próximo) para espelhar exatamente a arquitetura real do projeto (Camadas vs. Hexagonal, `DTO`/`record` vs. Entidade, padrão de testes) sem varrer o repositório.
 - **Context Slice:** cada subagente recebe só `project-soul.md`, `handoff.md` (≤ 45 linhas), `lessons-learned.md` (≤ 25 linhas, se existir) e os trechos da sua tarefa `Txx`.
 - **Validação Mecânica (`npx sdd-squad validate`):** checa `backlog.json`, `description`, `acceptance_criteria`, `subtasks`, ciclos de dependência e limites de linhas antes de gastar tokens com subagentes.

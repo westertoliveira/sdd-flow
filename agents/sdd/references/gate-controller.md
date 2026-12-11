@@ -33,7 +33,7 @@ Todo gate humano **deve** apresentar um resumo claro, sem jargão de processo:
 > **Preview / O que foi feito (na prática):**
 > - No **Gate 1:** mostrar Problema, Requisitos Consolidados (MVP vs Fora do MVP), Fluxo Mermaid e Estrutura de Pastas.
 > - No **Gate 2:** mostrar Épico/História → lista das Tasks (`Objetivo` + `Demo`) + Resumo final.
-> - No **Gate Task / Gate 3:** mostrar o resumo **`✅ O que foi construído`** agrupado por blocos (entregas funcionais, interações/comportamentos, regras de negócio atendidas), seguido do **Diff Transparente (`git diff --stat` + 1 frase simples por arquivo)**, quem entregou e resultado do CI (`James`) / QA (`Margaret`).
+> - No **Gate Task / Gate 3:** mostrar o resumo **`✅ O que foi construído`** agrupado por blocos (entregas funcionais, interações/comportamentos, regras de negócio atendidas), seguido do **Diff Transparente recolhível (`<details><summary>📄 Ver diff alterado (...)</summary>...</details>`)**, quem entregou e resultado do CI (`James`) / QA (`Margaret`).
 >
 > **Testes, segurança e pontos de atenção:**
 > - [🟢/🟡/🔴 Parecer resumido de CI (`James`), QA (`Margaret`) ou impacto de schema]
@@ -42,7 +42,8 @@ Todo gate humano **deve** apresentar um resumo claro, sem jargão de processo:
 >
 > Este plano/entrega está bom ou quer ajustar alguma coisa?
 > 1. **APROVAR** — aprovar e seguir para a próxima etapa
-> 2. **AJUSTAR** — descreva o que quer mudar antes de avançar
-> 3. **MUDAR GATE** — digite `gate task` ou `gate autopilot`
+> 2. **AJUSTAR** — solicitar alteração pontual antes de avançar
+> 3. **DESFAZER** — reverter com segurança os arquivos/commit desta task (`/sdd rollback <Txx>`)
+> 4. **MUDAR GATE** — digite `gate task` ou `gate autopilot`
 >
 > *(Snapshot salvo em `handoff.md`. Para economizar contexto, rode `/compact` ou `/clear` + `/sdd` agora.)*

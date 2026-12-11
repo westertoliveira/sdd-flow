@@ -46,8 +46,8 @@ if (!command || command === '--help' || command === '-h') {
   Comandos principais no chat da IA (após instalar):
     /sdd                          Inicia ou retoma o fluxo (requirements → design → tasks)
     /sdd status                   Linus responde em que pé está, o que foi feito e o que falta
-    /sdd gate task                Padrão: pausa para aprovação após cada Task (<=30 min)
-    /sdd gate autopilot   Contínuo: executa ondas, QA, CI e Review até o PR final
+    /sdd gate task                Padrão: pausa para aprovação após cada Task
+    /sdd gate autopilot           Contínuo: executa ondas, CI, QA e Review até o PR final
     /sdd design-system            Catálogo de componentes e showroom dev-only
     /sdd hotfix <bug>             Correção rápida com teste de regressão, QA e PR
     /sdd investigate <fluxo>      Analisa fluxo em modo somente leitura (gera mapa e invariantes)
