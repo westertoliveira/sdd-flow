@@ -7,7 +7,7 @@ import { execFileSync } from 'child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const BIN = join(ROOT, 'bin', 'sdd-flow.js');
+const BIN = join(ROOT, 'bin', 'sdd-squad.js');
 
 let failures = 0;
 const check = (cond, msg) => {
@@ -36,7 +36,7 @@ try {
   const ver = runCli(tmpProject, ['--version']).trim();
   check(/^\d+\.\d+\.\d+$/.test(ver), `--version retornou versão válida (${ver})`);
   const help = runCli(tmpProject, ['--help']);
-  check(help.includes('npx sdd-dev-flow <comando>') && help.includes('gate [modo]'), '--help exibiu comandos esperados');
+  check(help.includes('npx sdd-squad <comando>') && help.includes('gate [modo]'), '--help exibiu comandos esperados');
 
   // 2. install --yes com múltiplos harnesses
   runCli(tmpProject, ['install', '--yes', '--engines=claude-code,antigravity,codex,opencode,gemini-cli']);
@@ -46,7 +46,7 @@ try {
   check(existsSync(join(tmpProject, 'CLAUDE.md')), 'CLAUDE.md criado');
   check(existsSync(join(tmpProject, 'AGENTS.md')), 'AGENTS.md criado');
   check(existsSync(join(tmpProject, 'GEMINI.md')), 'GEMINI.md criado');
-  check(existsSync(join(tmpProject, '.claude', 'skills', 'sdd-flow', 'SKILL.md')), 'Orquestrador instalado em .claude/skills/');
+  check(existsSync(join(tmpProject, '.claude', 'skills', 'sdd', 'SKILL.md')), 'Orquestrador instalado em .claude/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'SKILL.md')), 'Planner instalado em .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-planner', 'agents', 'openai.yaml')), 'openai.yaml transportado para .agents/skills/');
   check(existsSync(join(tmpProject, '.agents', 'skills', 'sdd-coordinator', 'SKILL.md')), 'Coordenador (Linus) instalado');
@@ -64,31 +64,31 @@ try {
   check(/^disable-model-invocation:\s*true$/m.test(plannerSkill), 'flag disable-model-invocation preservada após instalação');
   check(/allow_implicit_invocation:\s*false/m.test(plannerYaml), 'flag allow_implicit_invocation preservada após instalação');
 
-  // 3. gate task / story (alias) / epic
+  // 3. gate task (padrão) / piloto-automatico (e aliases)
   runCli(tmpProject, ['gate', 'task']);
   let state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
   let cfg = readFileSync(join(tmpProject, '.sdd-flow', 'config.toml'), 'utf8');
   check(state.gate_mode === 'task' && /execution_level = "task"/.test(cfg), 'gate task atualizou state.json e config.toml');
 
-  runCli(tmpProject, ['gate', 'wave']);
+  runCli(tmpProject, ['gate', 'piloto-automatico']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'wave', 'gate wave atualizado com sucesso');
+  check(state.gate_mode === 'piloto-automatico', 'gate piloto-automatico atualizado com sucesso');
 
-  runCli(tmpProject, ['gate', 'onda']);
+  runCli(tmpProject, ['gate', 'auto']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'wave', 'alias "onda" normalizado para "wave"');
-
-  runCli(tmpProject, ['gate', 'story']);
-  state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'history', 'alias "story" normalizado para "history"');
+  check(state.gate_mode === 'piloto-automatico', 'alias "auto" normalizado para "piloto-automatico"');
 
   runCli(tmpProject, ['gate', 'epic']);
   state = JSON.parse(readFileSync(join(tmpProject, '.sdd-flow', 'state.json'), 'utf8'));
-  check(state.gate_mode === 'epic', 'gate epic atualizado com sucesso');
+  check(state.gate_mode === 'piloto-automatico', 'alias legado "epic" normalizado para "piloto-automatico"');
+
+  check(existsSync(join(tmpProject, '.sdd-flow', 'templates', 'requirements-template.md')), 'requirements-template.md instalado');
+  check(existsSync(join(tmpProject, '.sdd-flow', 'templates', 'design-template.md')), 'design-template.md instalado');
+  check(existsSync(join(tmpProject, '.sdd-flow', 'templates', 'tasks-template.md')), 'tasks-template.md instalado');
 
   // 4. status, validate e doctor
   const statusOut = runCli(tmpProject, ['status']);
-  check(statusOut.includes('Gate ativo:') && statusOut.includes('epic'), 'status exibiu gate ativo atualizado');
+  check(statusOut.includes('Gate ativo:') && statusOut.includes('piloto-automatico'), 'status exibiu gate ativo atualizado');
   const validateOut = runCli(tmpProject, ['validate']);
   check(validateOut.includes('Validação concluída'), 'validate executou com sucesso');
   const doctorOut = runCli(tmpProject, ['doctor']);

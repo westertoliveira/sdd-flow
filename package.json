@@ -1,10 +1,11 @@
 {
-  "name": "sdd-dev-flow",
-  "version": "1.0.4",
+  "name": "sdd-squad",
+  "version": "2.0.0",
   "description": "Multi-agent Specification-Driven Development (SDD) workflow for any AI coding harness and any tech stack",
   "bin": {
-    "sdd-dev-flow": "bin/sdd-flow.js",
-    "sdd-flow": "bin/sdd-flow.js"
+    "sdd-squad": "bin/sdd-squad.js",
+    "sdd-dev-flow": "bin/sdd-squad.js",
+    "sdd-flow": "bin/sdd-squad.js"
   },
   "type": "module",
   "scripts": {
@@ -35,11 +36,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/westertoliveira/sdd-flow.git"
+    "url": "git+https://github.com/westertoliveira/sdd-squad.git"
   },
-  "homepage": "https://github.com/westertoliveira/sdd-flow#readme",
+  "homepage": "https://github.com/westertoliveira/sdd-squad#readme",
   "bugs": {
-    "url": "https://github.com/westertoliveira/sdd-flow/issues"
+    "url": "https://github.com/westertoliveira/sdd-squad/issues"
   },
   "engines": {
     "node": ">=18.20.2"

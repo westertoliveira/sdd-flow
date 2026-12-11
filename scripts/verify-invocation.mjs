@@ -14,7 +14,7 @@ let errors = 0;
 const fail = (msg) => { console.error(`  ✗ ${msg}`); errors++; };
 const pass = (msg) => console.log(`  ✓ ${msg}`);
 
-console.log('\n=== Verificação de Skills, Lockstep e Templates (sdd-flow) ===\n');
+console.log('\n=== Verificação de Skills, Lockstep e Templates (sdd-squad) ===\n');
 
 const skillDirs = readdirSync(AGENTS_DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -64,14 +64,14 @@ for (const name of skillDirs) {
 
   if (!claudeUserOnly) {
     modelInvokedCount++;
-    if (name !== 'sdd-flow') {
-      fail(`${name}: apenas o orquestrador "sdd-flow" deve ser model-invoked`);
+    if (name !== 'sdd') {
+      fail(`${name}: apenas o orquestrador "sdd" deve ser model-invoked`);
     }
   }
 }
 
 if (modelInvokedCount === 1) {
-  pass(`Lockstep de invocação íntegro (apenas sdd-flow é model-invoked; ${skillDirs.length - 1} skills são user/orchestrator-invoked)`);
+  pass(`Lockstep de invocação íntegro (apenas sdd é model-invoked; ${skillDirs.length - 1} skills são user/orchestrator-invoked)`);
 }
 
 // Verificar templates de engines

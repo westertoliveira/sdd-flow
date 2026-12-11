@@ -1,6 +1,6 @@
-# Protocolo de Delegação para Subagentes (`sdd-flow`)
+# Protocolo de Delegação para Subagentes (`sdd-squad`)
 
-**Mark (`sdd-flow`)** é a **Orquestradora leve**. Ela **não** executa diretamente o trabalho técnico dos 13 especialistas quando o harness atual oferecer ferramenta de subagente.
+**Mark (`sdd`)** é a **Orquestradora leve**. Ela coordena os 14 especialistas respeitando as características de cada harness:
 
 ## 1. Mapa de Ferramenta por Harness
 
@@ -9,7 +9,7 @@
 | **Antigravity** | `invoke_subagent` | `TypeName: "self"`, `Role: "SDD <Persona> (<Papel>)"`. Para escrita paralela na mesma Onda, use `Workspace: "branch"` ou `"share"` quando disponível. |
 | **Claude Code** | `Agent` ou `Task` | Invoque um subagente isolado com o `Role` correspondente (pode disparar múltiplos na mesma turn para Ondas paralelas). |
 | **OpenCode** | `task` / subagente nativo | Delegue via `task` informando o papel e o `SKILL.md`. |
-| **Codex** | `spawn_agent` / subagente | Crie um subagente isolado por tarefa da Onda. |
+| **Codex** | `spawn_agent` *(seletivo)* | **Não dispare `spawn_agent` para descoberta, spec, plano, quadro ou coordenação** (`Alan`, `Martin`, `Elon`, `Grace`, `Linus`) — execute essas etapas direto na sessão principal seguindo o `SKILL.md` da persona para evitar micro-agentes genéricos ("Investigar em ação", "Planejar em ação"). Use `spawn_agent` no Codex **apenas** para implementação paralela em Onda (`Bob`, `Dan`, `Larry`) e auditoria (`Margaret`, `Guido`), sempre iniciando o prompt com o nome exato da persona (ex.: `Atue como SDD Bob (Backend)`). |
 | **Cursor / Gemini CLI / Outros** | Ferramenta nativa de subagente (se disponível) | Delegue com contexto isolado. |
 | **Sem suporte a subagentes** | Fallback explícito | Avise ao usuário e execute o `SKILL.md` sequencialmente nesta sessão. |
 
@@ -41,7 +41,7 @@ Você está atuando como **[Persona] ([Papel])** no fluxo sdd-flow.
 
 | Persona | Papel | `Role` sugerido | Caminho do Skill |
 | :--- | :--- | :--- | :--- |
-| **Mark** | Orquestradora Central | *(sessão principal)* | `sdd-flow/SKILL.md` |
+| **Mark** | Orquestradora Central | *(sessão principal)* | `sdd/SKILL.md` |
 | **Alan** | Escavador de Contexto & Alma | `SDD Alan (Escavador)` | `sdd-escavador/SKILL.md` |
 | **Martin** | Arquiteto de Spec (`grill-me`) | `SDD Martin (Arquiteto)` | `sdd-arquiteto/SKILL.md` |
 | **Elon** | Planner Incremental | `SDD Elon (Planner)` | `sdd-planner/SKILL.md` |

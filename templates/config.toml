@@ -11,12 +11,12 @@ chat_language = "{{CHAT_LANGUAGE}}"
 doc_language = "{{DOC_LANGUAGE}}"
 
 [gates]
-spec = true                   # Gate humano obrigatório após Martin (Arquiteto)
-planner = true                # Gate humano obrigatório após Elon (Planner)
+requirements_design = true    # Gate humano obrigatório após Martin (requirements.md + design.md)
+tasks = true                  # Gate humano obrigatório após Elon (tasks.md com subtasks)
 parallel_dispatch = false     # Opcional: se true, Linus pede confirmação antes de cada onda paralela
-design = true                 # Gate humano após Steve (UX) + Dieter (UI), antes do Frontend
-db_migration = true           # Gate humano após Larry (DB) quando houver mudança crítica de schema
-execution_level = "{{GATE_MODE}}"   # task | wave | history | epic (alterável a qualquer momento)
+design = false                # Opcional: gate extra após Steve/Dieter (quando piloto-automatico = false)
+db_migration = true           # Trava de segurança: pausa se Larry sinalizar mudança crítica de schema
+execution_level = "{{GATE_MODE}}"   # task (padrão) | piloto-automatico (alterável a qualquer momento)
 pr_merge = true               # Gate humano obrigatório antes de merge/PR final
 max_auto_fix_retries = 2      # Tentativas automáticas de correção quando QA/CI/Reviewer reprovam
 auto_compact_prompt = true    # Gera handoff.md compacto e oferece /compact ou /clear nos gates

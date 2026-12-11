@@ -1,11 +1,11 @@
-<!-- sdd-flow -->
-# sdd-flow
+<!-- sdd-squad -->
+# sdd-squad
 
 > Fluxo multiagente de desenvolvimento guiado por especificações instalado neste projeto.
 
 ## Como usar no chat
 
-- `/sdd-flow` ou `sdd-flow` — iniciar nova demanda ou retomar o fluxo exatamente de onde parou
+- `/sdd` ou `sdd-squad` — iniciar nova demanda ou retomar o fluxo exatamente de onde parou
 - `sdd-flow gate task` — mais controle (pausa a cada tarefa de até 30 min)
 - `sdd-flow gate wave` — paralelo controlado (pausa ao fim de cada onda paralela)
 - `sdd-flow gate history` — equilibrado (pausa ao fim de cada história)
@@ -16,9 +16,9 @@
 
 ## Comportamento ao ativar
 
-Quando o usuário digitar `/sdd-flow` ou `sdd-flow`:
+Quando o usuário digitar `/sdd` ou `sdd-squad`:
 
-1. Carregue o skill `sdd-flow` em `.agents/skills/sdd-flow/SKILL.md`.
+1. Carregue o skill `sdd-squad` em `.agents/skills/sdd/SKILL.md`.
 2. Leia o `SKILL.md` na íntegra e siga exatamente o fluxo orquestrado.
 
 {{SDD_FLOW_POLICY}}
