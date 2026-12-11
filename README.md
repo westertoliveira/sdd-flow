@@ -162,7 +162,7 @@ npx sdd-squad install              # Instala no projeto atual
 npx sdd-squad status               # Progresso da demanda ativa (tasks e subtasks)
 npx sdd-squad <agente> status      # Report do agente (ex: arquiteto, bob, dan): andamento, % e o que falta
 npx sdd-squad status --agent bob   # Tarefas e % individual de um agente (bob, dan, larry...)
-npx sdd-squad validate             # Valida backlog.json, ciclos, subtasks e tetos de linhas
+npx sdd-squad validate [--diff]    # Valida backlog, cobertura REQ/AC, subtasks e files_scope (--diff)
 npx sdd-squad gate [modo]          # Consulta ou muda gate: task | piloto-automatico (auto)
 npx sdd-squad mcp [list|add]       # Conecta MCPs (Jira, Trello, Figma, Stitch, IntelliJ, Playwright...)
 npx sdd-squad doctor               # Diagnostica instalação, harnesses, Git e conectores

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdtempSync, existsSync, readFileSync, writeFileSync, rmSync } from 'fs';
+import { mkdtempSync, mkdirSync, existsSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -127,6 +127,74 @@ try {
   check(!existsSync(join(tmpProject, 'GEMINI.md')), 'uninstall removeu entry file intacto (GEMINI.md)');
 } finally {
   rmSync(tmpProject, { recursive: true, force: true });
+}
+
+// 9. Migração v1 -> v2 + validação cruzada requirements.md <-> tasks.md
+const tmpV1 = mkdtempSync(join(tmpdir(), 'sdd-squad-v1-'));
+try {
+  runCli(tmpV1, ['install', '--yes']);
+  const statePath = join(tmpV1, '.sdd-flow', 'state.json');
+  const v1State = JSON.parse(readFileSync(statePath, 'utf8'));
+  v1State.version = '1.0.4';
+  v1State.gate_mode = 'history';
+  v1State.active_demand = 'D001-login';
+  writeFileSync(statePath, JSON.stringify(v1State, null, 2), 'utf8');
+
+  const cfgPath = join(tmpV1, '.sdd-flow', 'config.toml');
+  writeFileSync(cfgPath, readFileSync(cfgPath, 'utf8').replace(/execution_level = "[^"]*"/, 'execution_level = "history"'), 'utf8');
+
+  const demandDir = join(tmpV1, '_sdd', 'demands', 'D001-login');
+  mkdirSync(demandDir, { recursive: true });
+  writeFileSync(
+    join(demandDir, 'spec.md'),
+    '# Spec D001\n\n### REQ-01 — Login\n- [ ] **AC-01.1:** Quando enviar credenciais válidas, retornar token.\n',
+    'utf8'
+  );
+  writeFileSync(
+    join(demandDir, 'backlog.json'),
+    JSON.stringify({
+      demand_id: 'D001-login',
+      title: 'Login',
+      epics: [{
+        id: 'E01',
+        title: 'Auth',
+        description: 'Autenticação',
+        acceptance_criteria: ['AC-01.1'],
+        stories: [{
+          id: 'H01',
+          title: 'Login API',
+          description: 'Endpoint de login',
+          acceptance_criteria: ['AC-01.1'],
+          tasks: [{
+            id: 'T01',
+            title: 'Implementar login',
+            description: 'Endpoint POST /login',
+            acceptance_criteria: ['AC-01.1'],
+            spec_refs: ['REQ-01', 'AC-01.1'],
+            files_scope: ['src/auth/'],
+            subtasks: [{ id: 'ST01.1', title: 'Criar rota e service', status: 'pending' }],
+            status: 'pending',
+            depends_on: [],
+          }],
+        }],
+      }],
+    }, null, 2),
+    'utf8'
+  );
+
+  runCli(tmpV1, ['update', '--yes']);
+  const migratedState = JSON.parse(readFileSync(statePath, 'utf8'));
+  const specDir = join(tmpV1, '_sdd', 'specs', 'D001-login');
+  const backups = readdirSync(join(tmpV1, '.sdd-flow', 'backups'));
+  check(migratedState.gate_mode === 'piloto-automatico', 'migração v1→v2 normalizou gate_mode "history" para "piloto-automatico"');
+  check(backups.some((b) => b.startsWith('v1-')), 'migração v1→v2 criou backup em .sdd-flow/backups/');
+  check(existsSync(join(specDir, 'requirements.md')) && existsSync(join(specDir, 'design.md')), 'migração v1→v2 gerou requirements.md e design.md');
+  check(readFileSync(join(specDir, 'tasks.md'), 'utf8').includes('ST01.1'), 'migração v1→v2 gerou tasks.md preservando subtasks');
+
+  const valMigrated = runCli(tmpV1, ['validate', '--diff']);
+  check(valMigrated.includes('Validação concluída'), 'validate --diff aprovou demanda migrada com cobertura REQ/AC');
+} finally {
+  rmSync(tmpV1, { recursive: true, force: true });
 }
 
 console.log('\n' + '='.repeat(60));
