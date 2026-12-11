@@ -21,7 +21,7 @@
     - [ ] `ST01.2` Cobrir validações, regras e casos de borda
   - **Testes:** Unitários e de integração validando cenário feliz e erros esperados.
   - **Demo:** Como testar na prática que funcionou (ex.: `POST /recurso` retorna `201`; chamada sem token retorna `401`).
-  - **Entrega:** *(commit / `git diff --stat` / evidência preenchidos ao concluir)*
+  - **Entrega (`✅ O que foi construído`):** *(resumo agrupado com `✅` + regras atendidas + `git diff --stat` + commit)*
 
 - [ ] **Task 2 (T02): [Nome da funcionalidade única]** · `Dan (Frontend)` · `depends_on: [T01]` · `Card: -`
   - **Objetivo:** O que a tela/fluxo passa a entregar ao usuário.
@@ -32,7 +32,7 @@
     - [ ] `ST02.2` Implementar estados loading, vazio, erro e sucesso e integrar API
   - **Testes:** Testes de componente e validação dos 4 estados.
   - **Demo:** Abrir tela, executar fluxo completo e confirmar atualização em tempo real.
-  - **Entrega:** *(commit / `git diff --stat` / evidência preenchidos ao concluir)*
+  - **Entrega (`✅ O que foi construído`):** *(resumo agrupado com `✅` + regras atendidas + `git diff --stat` + commit)*
 
 ---
 

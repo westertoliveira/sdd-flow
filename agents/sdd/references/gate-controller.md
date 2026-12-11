@@ -33,7 +33,7 @@ Todo gate humano **deve** apresentar um resumo claro, sem jargão de processo:
 > **Preview / O que foi feito (na prática):**
 > - No **Gate 1:** mostrar Problema, Requisitos Consolidados (MVP vs Fora do MVP), Fluxo Mermaid e Estrutura de Pastas.
 > - No **Gate 2:** mostrar Épico/História → lista das Tasks (`Objetivo` + `Demo`) + Resumo final.
-> - No **Gate Task / Gate 3:** mostrar **Diff Transparente (`git diff --stat` + 1 frase simples por arquivo alterado)**, quem entregou e resultado do CI (`James`) / QA (`Margaret`).
+> - No **Gate Task / Gate 3:** mostrar o resumo **`✅ O que foi construído`** agrupado por blocos (entregas funcionais, interações/comportamentos, regras de negócio atendidas), seguido do **Diff Transparente (`git diff --stat` + 1 frase simples por arquivo)**, quem entregou e resultado do CI (`James`) / QA (`Margaret`).
 >
 > **Testes, segurança e pontos de atenção:**
 > - [🟢/🟡/🔴 Parecer resumido de CI (`James`), QA (`Margaret`) ou impacto de schema]
